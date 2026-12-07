@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\nSitemap: https://sxr1hxk.github.io/uifetti/sitemap.xml\n
