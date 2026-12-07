@@ -1,22 +1,31 @@
 # Uifetti — full agent context
 
-Uifetti is a static component-library showcase and framework-light CSS starter. It is not a hosted component marketplace, authentication provider, payment service or admin backend.
+Uifetti is a React-based component studio and static multi-page website. It uses Three.js for an interactive hero scene and Framer Motion for interface transitions. It is not a hosted component marketplace, authentication provider, payment service or admin backend.
 
 ## Repository map
-- index.html: editorial landing page
-- components.html: live component previews, filters and copyable HTML examples
-- docs.html: quick start, CLI and accessibility guidance
-- pricing.html: free tier and clearly marked planned premium tier
-- faq.html: product and licensing answers
-- assets/uifetti.css: responsive navy/white design system and page styles
-- assets/site.js: small shared progressive-enhancement interactions
-- packages/ui/uifetti.css: portable CSS component starter
-- bin/uifetti.js: CLI to scaffold starter files
+- index.html: React landing page with a Three.js hero
+- components.html: React component library with filters, previews and copy actions
+- docs.html: React documentation page
+- pricing.html: React pricing page; premium is clearly marked as planned
+- faq.html: React FAQ page
+- src/App.jsx: React page composition, Three.js scene, component data and interactions
+- src/main.jsx: React entry point
+- src/styles.css: navy/white Nohemi design system, responsive layout and reduced-motion rules
+- vite.config.mjs: Vite multi-page production build
+- assets/uifetti.css: portable CSS starter
+- packages/ui/uifetti.css: reusable CSS component primitives
+- bin/uifetti.js: experimental CLI scaffold
 - robots.txt, sitemap.xml: crawler discovery
 - llms.txt: concise AI-readable index
 
 ## Component rules
-Use semantic HTML; maintain keyboard access, visible focus, labels, responsive layouts and reduced motion. CSS class prefix is uf-. Avoid adding unnecessary dependencies.
+Use semantic HTML; maintain keyboard access, visible focus, labels, responsive layouts and reduced motion. CSS starter class prefix is uf-. Keep interactions useful and avoid decorative controls that imply actions without performing them.
+
+## Development
+- npm install
+- npm run dev
+- npm test
+- npm run build
 
 ## Install scaffold
 The repository CLI is not published to npm. GitHub package invocation: npx github:sxr1hxk/uifetti init. It copies the CSS starter into ./uifetti; inspect the result before importing.
@@ -25,4 +34,4 @@ The repository CLI is not published to npm. GitHub package invocation: npx githu
 Static hosting cannot securely protect admin routes or secrets. Do not implement a client-side password gate. A management portal requires server-side authentication, authorization, protected secret storage, audit logging and rate limits.
 
 ## Current product status
-Premium is a planned tier, not on sale. No payments, user accounts, analytics or backend are included.
+The core collection is open source. Premium is a planned tier, not on sale. No payments, user accounts, analytics or backend are included.
