@@ -1,22 +1,29 @@
 # Uifetti
-> A considered component collection for the modern web.
+> Interfaces, considered. A React component studio for the modern web.
 
 ## Project
 - Website: https://sxr1hxk.github.io/uifetti/
 - Repository: https://github.com/sxr1hxk/uifetti
-- License: MIT (see LICENSE)
+- License: MIT
 
 ## Pages
+- Overview: /
 - Components: /components.html
 - Documentation: /docs.html
 - Pricing: /pricing.html
 - FAQs: /faq.html
 
+## Technology
+- React 18 and Vite
+- Three.js through React Three Fiber and Drei
+- Framer Motion and Lucide React
+- Nohemi typeface, navy background and white typography
+
 ## Conventions
-- Navy and white visual system; DM Sans, Playfair Display and DM Mono typography.
 - Prefer semantic HTML, accessible names, keyboard focus and reduced-motion support.
-- CSS package classes use the uf- prefix.
+- CSS starter classes use the uf- prefix.
 - Snippets are starting points; adapt and test them in the target application.
+- The 3D hero is decorative; core navigation and content remain usable without WebGL.
 
 ## AI agent guidance
 Read llms-full.txt for the project map and implementation notes. Never invent integrations, claim security certification, or expose secrets.
