@@ -19,8 +19,8 @@ test("all public pages exist and share the design system", () => {
 
 test("component library contains twelve searchable starter patterns", () => {
   const html = read("components.html");
-  assert.equal((html.match(/class="library-item"/g) || []).length, 12);
-  assert.match(html, /data-copy=/);
+  assert.equal((html.match(/class="library-item"/g) || []).length, 24);
+  assert.match(html, /data-copy=/);\n  assert.match(html, /data-tab-demo=/);\n  assert.match(html, /data-switch-demo/);
   assert.match(html, /data-category="layouts"/);
   assert.match(html, /Premium collection is not on sale yet/);
 });
@@ -29,7 +29,7 @@ test("crawler and AI discovery files are present", () => {
   assert.match(read("robots.txt"), /Sitemap:/);
   assert.match(read("sitemap.xml"), /<urlset/);
   assert.match(read("llms.txt"), /AI agent guidance/);
-  assert.match(read("llms-full.txt"), /Security truth/);
+  assert.match(read("llms-full.txt"), /Security truth/);\n  assert.match(read("assets/site.js"), /uifetti-theme/);\n  assert.match(read("assets/site.js"), /Switch to dark mode/);
 });
 
 test("starter package and CLI are present", () => {
