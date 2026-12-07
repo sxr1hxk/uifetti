@@ -1,25 +1,29 @@
 # Uifetti — full agent context
 
-Uifetti is a React-based component studio and static multi-page website. It uses Three.js for an interactive hero scene and Framer Motion for interface transitions. It is not a hosted component marketplace, authentication provider, payment service or admin backend.
+Uifetti is a React-based static multi-page website and a React + Vue component starter catalog. It contains 100 named patterns with framework-specific starter source, interactive preview states, category filters and source-copy actions. The catalog snippets are practical starting points, not all production-audited primitives.
 
 ## Repository map
-- index.html: React landing page with a Three.js hero
-- components.html: React component library with filters, previews and copy actions
-- docs.html: React documentation page
-- pricing.html: React pricing page; premium is clearly marked as planned
-- faq.html: React FAQ page
-- src/App.jsx: React page composition, Three.js scene, component data and interactions
+- index.html: React landing page with an interactive Three.js hero
+- components.html: searchable React + Vue component atelier (100 patterns)
+- docs.html: getting started and implementation guidance
+- pricing.html: current commercial status; premium is planned, not on sale
+- faq.html: product and licensing answers
+- src/App.jsx: shared React page composition and landing page
+- src/CatalogPage.jsx: searchable dual-framework component catalog
+- src/catalog.js: 100 component definitions and React/Vue source generator
 - src/main.jsx: React entry point
-- src/styles.css: navy/white Nohemi design system, responsive layout and reduced-motion rules
-- vite.config.mjs: Vite multi-page production build
-- assets/uifetti.css: portable CSS starter
-- packages/ui/uifetti.css: reusable CSS component primitives
+- src/styles.css: responsive editorial design system, light/dark themes and reduced-motion rules
+- assets/brand-mark.svg: Uifetti logo mark
+- assets/favicon.svg: browser favicon
+- assets/og-cover.svg: social sharing artwork
+- site.webmanifest: web app metadata
+- packages/ui/uifetti.css: reusable CSS starter primitives
 - bin/uifetti.js: experimental CLI scaffold
 - robots.txt, sitemap.xml: crawler discovery
 - llms.txt: concise AI-readable index
 
 ## Component rules
-Use semantic HTML; maintain keyboard access, visible focus, labels, responsive layouts and reduced motion. CSS starter class prefix is uf-. Keep interactions useful and avoid decorative controls that imply actions without performing them.
+Use semantic HTML; maintain keyboard access, visible focus, labels, responsive layouts and reduced motion. The catalog's generated starter source is intentionally compact. Add production-grade keyboard and focus management, validation, error handling, ARIA patterns, internationalization and dependency checks appropriate to each use case.
 
 ## Development
 - npm install
@@ -28,10 +32,10 @@ Use semantic HTML; maintain keyboard access, visible focus, labels, responsive l
 - npm run build
 
 ## Install scaffold
-The repository CLI is not published to npm. GitHub package invocation: npx github:sxr1hxk/uifetti init. It copies the CSS starter into ./uifetti; inspect the result before importing.
+The repository CLI is experimental and is not published to npm. GitHub package invocation: npx github:sxr1hxk/uifetti init. It copies the CSS starter into ./uifetti; inspect the result before importing.
+
+## Commercial status
+The current repository starter code is MIT licensed. No checkout, payment processing, customer account system, protected premium content or subscription backend is implemented. Premium is a future direction, not currently for sale. A commercial product needs a clear license matrix, payment integration, server-side entitlements, secure asset delivery and customer support workflows.
 
 ## Security truth
 Static hosting cannot securely protect admin routes or secrets. Do not implement a client-side password gate. A management portal requires server-side authentication, authorization, protected secret storage, audit logging and rate limits.
-
-## Current product status
-The core collection is open source. Premium is a planned tier, not on sale. No payments, user accounts, analytics or backend are included.
