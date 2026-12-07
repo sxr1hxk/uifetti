@@ -2,7 +2,7 @@
   "name": "uifetti",
   "version": "0.2.0",
   "private": true,
-  "description": "A considered React and Three.js component library for the modern web",
+  "description": "An expressive React + Vue component atelier with 100 patterns, motion and interactive previews.",
   "license": "MIT",
   "bin": {
     "uifetti": "bin/uifetti.js"
