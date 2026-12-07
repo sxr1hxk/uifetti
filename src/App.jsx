@@ -93,6 +93,29 @@ function Reveal({children,delay=0,className=''}) {
   return <motion.div className={className} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:0.16}} transition={{duration:0.65,delay,ease:[0.22,1,0.36,1]}}>{children}</motion.div>;
 }
 
+
+function InterfaceStage() {
+  const [active,setActive] = useState('Overview');
+  const [motionOn,setMotionOn] = useState(true);
+  return <div className="interface-stage">
+    <div className="stage-halo"/>
+    <motion.div className="stage-window" initial={{opacity:0,y:28,rotateX:8,rotateY:-8}} animate={{opacity:1,y:0,rotateX:0,rotateY:0}} transition={{duration:1,ease:[.2,.8,.2,1],delay:.25}} whileHover={{rotateX:-2,rotateY:2,y:-5}}>
+      <div className="stage-chrome"><div className="stage-lights"><i/><i/><i/></div><span>uifetti / studio workspace</span><span className="stage-secure">PRIVATE PREVIEW</span></div>
+      <div className="stage-layout">
+        <aside className="stage-sidebar"><div className="stage-mini-brand">u<span>.</span></div><div className="stage-side-item selected"><Layers3 size={13}/> Workspace</div><div className="stage-side-item"><SparkleIcon size={13}/> Discover</div><div className="stage-side-item"><Zap size={13}/> Activity</div><div className="stage-side-bottom"><span className="stage-avatar">A</span><span>Alex Morgan<small>Studio plan</small></span></div></aside>
+        <section className="stage-content">
+          <div className="stage-welcome"><div><small>MONDAY, DECEMBER 08</small><h3>{active==='Overview'?'Good morning, Alex.':active==='Activity'?'Your work is moving.':'Make it feel right.'}</h3><p>A little progress, beautifully organised.</p></div><span className="stage-avatar large">A</span></div>
+          <div className="stage-metrics"><article><small>ACTIVE PROJECTS</small><b>12</b><span>↗ 18.4%</span></article><article><small>COMPLETION</small><b>84%</b><span>↗ 6.2%</span></article><article><small>THIS WEEK</small><b>28.5h</b><span>↗ 3.8%</span></article></div>
+          <div className="stage-lower"><div className="stage-chart"><div className="stage-chart-head"><b>Project activity</b><span>LAST 7 DAYS⌄</span></div><div className="stage-bars">{[36,55,43,76,58,92,68].map((height,i)=><i key={i} style={{height:height+'%'}} className={i===5?'hot':''}/>)}</div><div className="stage-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div></div><div className="stage-focus"><div><b>Focus mode</b><button className={motionOn?'on':''} onClick={()=>setMotionOn(v=>!v)} aria-label="Toggle focus mode"><i/></button></div><div className="stage-ring"><span>{motionOn?'72':'48'}<small>%</small></span></div><small>{motionOn?'You are in a good flow.':'Take a moment to reset.'}</small></div></div>
+          <div className="stage-tabs">{['Overview','Activity','Settings'].map(tab=><button key={tab} className={active===tab?'active':''} onClick={()=>setActive(tab)}>{tab}</button>)}</div>
+        </section>
+      </div>
+    </motion.div>
+    <div className="stage-float-card"><span className="stage-float-icon"><SparkleIcon size={15}/></span><span><b>Thoughtful by default</b><small>THE LITTLE THINGS MATTER</small></span><i/></div>
+    <div className="stage-orbit orbit-a"/><div className="stage-orbit orbit-b"/>
+  </div>;
+}
+
 function Home() {
   const [active,setActive] = useState('All');
   const [toast,setToast] = useState(false);
@@ -114,7 +137,7 @@ function Home() {
           </motion.div>
           <motion.div className="hero-meta" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.7}}><span><i className="live-dot"/> BUILT FOR THE DETAILS</span><span>REACT + VUE + THREE.JS</span><span>OPEN SOURCE CORE</span></motion.div>
         </div>
-        <Reveal className="hero-visual"><Scene/><div className="visual-index"><span>U / 001</span><span>THE SHAPE OF GOOD UI</span></div><div className="floating-label"><span className="floating-icon"><SparkleIcon size={16}/></span><span><b>Made to move</b><small>INTERACTION, WITH INTENTION</small></span><span className="floating-pulse"/></div></Reveal>
+        <Reveal className="hero-visual"><InterfaceStage/></Reveal>
         <div className="hero-vertical">A TOOLKIT FOR THE CURIOUS <span>✳</span></div>
       </section>
 
