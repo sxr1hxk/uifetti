@@ -8,18 +8,22 @@ function Demo({ item }) {
   if (item.kind === 'input') return <label className="registry-demo-field"><span>{item.name}</span><input value={value} onChange={e=>setValue(e.target.value)} placeholder="Type something…" /><small>{value.length} characters</small></label>;
   if (item.kind === 'action') return <button className="registry-demo-action" onClick={()=>setActive(v=>!v)}>{active ? 'Nice. That worked.' : item.name}<ArrowUpRight size={14}/></button>;
   if (item.kind === 'disclosure' || item.kind === 'tabs') return <div className="registry-demo-panel"><button onClick={()=>setActive(v=>!v)}>{item.name}<span>{active?'−':'+'}</span></button>{active&&<p>A little interaction makes a big difference.</p>}</div>;
-  if (item.kind === 'progress') return <div className="registry-demo-progress"><div><span>{item.name}</span><b>{active?'84':'68'}%</b></div><input type="range" min="0" max="100" value={active?84:68} onChange={()=>setActive(v=>!v)}/><div className="registry-progress-track"><i style={{width:active?'84%':'68%'}}/></div></div>;
+  if (item.kind === 'progress') return <div className="registry-demo-progress"><div><span>{item.name}</span><b>{progress}%</b></div><input aria-label={item.name+' value'} type="range" min="0" max="100" value={progress} onChange={e=>setProgress(Number(e.target.value))}/><div className="registry-progress-track"><i style={{width:progress+'%'}}/></div></div>;
   return <div className="registry-demo-card"><span>UIFETTI / {String(item.index).padStart(3,'0')}</span><strong>{item.name}</strong><p>{item.description}</p><button onClick={()=>setActive(v=>!v)}>{active?'Selected':'Try interaction'}</button></div>;
 }
 
 export default function CatalogPage() {
   const [framework,setFramework] = useState('react');
+  const [dark,setDark] = useState(()=>typeof window!=='undefined' && window.localStorage.getItem('uifetti-theme')==='dark');
   const [category,setCategory] = useState('All');
   const [query,setQuery] = useState('');
   const [selected,setSelected] = useState(catalog[0]);
   const [copied,setCopied] = useState(false);
   const [showCode,setShowCode] = useState(false);
+  const [progress,setProgress] = useState(68);
+  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';window.localStorage.setItem('uifetti-theme',dark?'dark':'light');},[dark]);
   const filtered = useMemo(()=>catalog.filter(item=>(category==='All'||item.category===category)&&[item.name,item.description,item.category].some(v=>v.toLowerCase().includes(query.toLowerCase()))),[category,query]);
+  useEffect(()=>{if(filtered.length && !filtered.some(item=>item.id===selected.id)){setSelected(filtered[0]);setShowCode(false);}},[filtered,selected.id]);
   const source = componentSource(selected,framework);
   async function copySource(){try{await navigator.clipboard.writeText(source);setCopied(true);setTimeout(()=>setCopied(false),1600)}catch{setCopied(false)}}
   return <div className="registry-page">
@@ -63,6 +67,6 @@ export default function CatalogPage() {
         <div className="registry-footnote"><Sparkles size={16}/><p><b>Built to be adapted.</b> These are starter implementations and visual patterns, not a claim of universal production readiness. Review accessibility, focus handling and dependencies for your application before shipping.</p></div>
       </section>
     </main>
-    <footer className="registry-footer"><a className="registry-brand" href="./"><span className="registry-brandmark"><Sparkles size={17}/></span>uifetti<span>.</span></a><p>Interfaces with a little more feeling.</p><span>© {new Date().getFullYear()} UIFETTI · OPEN SOURCE CORE</span></footer>
+    <footer className="registry-footer"><a className="registry-brand" href="./"><img className="registry-brandmark" src="./assets/brand-mark.svg" alt="" />uifetti<span>.</span></a><p>Interfaces with a little more feeling.</p><span>© {new Date().getFullYear()} UIFETTI · OPEN SOURCE CORE</span></footer>
   </div>;
 }
