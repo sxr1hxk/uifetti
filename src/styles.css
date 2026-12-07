@@ -215,3 +215,35 @@ button,input{font-family:inherit}
 @media(max-width:950px){.registry-hero-art{right:-70px;opacity:.38}.registry-workspace{grid-template-columns:235px minmax(0,1fr)}.registry-list{max-height:700px}.registry-library-head{align-items:start;flex-direction:column;gap:18px}.registry-library-head>p{max-width:550px}}
 @media(max-width:680px){.registry-topbar{height:66px;padding:0 18px}.registry-topbar nav{display:none}.registry-top-cta{padding:8px 11px}.registry-hero{min-height:580px}.registry-hero-inner{width:calc(100% - 40px);padding:82px 0}.registry-hero h1{font-size:clamp(66px,15vw,92px)}.registry-hero-inner>p{font-size:13px;max-width:390px}.registry-hero-art{right:-150px;top:60%;opacity:.24}.registry-hero-stats{gap:12px;margin-top:40px}.registry-hero-stats b{font-size:22px}.registry-hero-stats span{font-size:7px;letter-spacing:.6px}.registry-library{width:calc(100% - 32px);padding:76px 0}.registry-library-head{margin-bottom:30px}.registry-library-head h2{font-size:52px}.registry-controls{align-items:stretch;flex-direction:column}.registry-search input{max-width:none}.framework-switch{align-self:flex-start}.registry-workspace{grid-template-columns:1fr}.registry-list{position:static;max-height:250px}.registry-detail-head{padding:22px 18px}.registry-detail-head h3{font-size:29px}.registry-preview-stage{margin:0 10px}.registry-code-head{padding:24px 18px 14px;align-items:flex-start;gap:12px;flex-direction:column}.registry-code-panel{margin:0 10px 10px}.registry-detail-bottom{padding:13px 18px}.registry-footer{padding:22px 18px;gap:12px;flex-wrap:wrap}.registry-footer p{display:none}.registry-footer>span{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.art-orbit,.art-core{animation:none!important}.registry-demo-action,.registry-progress-track i{transition:none!important}}
+
+
+.brand-mark-image{display:block;width:34px;height:34px;border:0;border-radius:10px;object-fit:cover}
+.registry-brandmark{display:block;width:34px;height:34px;border-radius:11px;object-fit:cover}
+.registry-top-actions{display:flex;align-items:center;gap:10px}
+.registry-theme-toggle{display:grid;place-items:center;width:36px;height:36px;border:1px solid #29233625;border-radius:50%;background:transparent;color:#625b6c;cursor:pointer}
+.registry-theme-toggle:hover{background:#eeeaf7;color:#6554b8}
+:root[data-theme="dark"]{--bg:#15131c;--surface:#201d29;--mist:#292533;--ink:#f1edf7;--graphite:#c9c2d2;--muted:#aaa2b4;--line:#ffffff18;--line2:#ffffff28}
+:root[data-theme="dark"] body,:root[data-theme="dark"] .registry-page{background:#15131c;color:#f1edf7}
+:root[data-theme="dark"] .registry-topbar{background:#17141eec;border-color:#ffffff18}
+:root[data-theme="dark"] .registry-topbar nav a,:root[data-theme="dark"] .registry-top-cta,:root[data-theme="dark"] .registry-theme-toggle{color:#c9c2d2}
+:root[data-theme="dark"] .registry-library-head>p,:root[data-theme="dark"] .registry-detail-head p,:root[data-theme="dark"] .registry-footnote{color:#aaa2b4}
+:root[data-theme="dark"] .registry-controls,:root[data-theme="dark"] .registry-detail-bottom{border-color:#ffffff1c}
+:root[data-theme="dark"] .registry-search input{color:#f1edf7}
+:root[data-theme="dark"] .registry-framework-switch,:root[data-theme="dark"] .registry-categories button{background:#211e2b;border-color:#ffffff20;color:#c9c2d2}
+:root[data-theme="dark"] .registry-framework-switch button.selected,:root[data-theme="dark"] .registry-categories button.active,:root[data-theme="dark"] .registry-categories button:hover{background:#c8b6e8;color:#211c2d;border-color:#c8b6e8}
+:root[data-theme="dark"] .registry-list,:root[data-theme="dark"] .registry-detail{background:#1d1a25;border-color:#ffffff20}
+:root[data-theme="dark"] .registry-list-label{background:#24212e;color:#aaa2b4;border-color:#ffffff18}
+:root[data-theme="dark"] .registry-list>button{color:#e6e0ed;border-color:#ffffff0d}
+:root[data-theme="dark"] .registry-list>button:hover,:root[data-theme="dark"] .registry-list>button.active{background:#302941;color:#fff}
+:root[data-theme="dark"] .registry-list>button small,:root[data-theme="dark"] .registry-list-number{color:#aaa2b4}
+:root[data-theme="dark"] .registry-preview-stage{background:#211e2a;border-color:#ffffff1c}
+:root[data-theme="dark"] .registry-preview-content{background:radial-gradient(ellipse at center,#302b3a 0%,#211e2a 72%)}
+:root[data-theme="dark"] .registry-demo-card,:root[data-theme="dark"] .registry-demo-panel{background:#292533;border-color:#ffffff20;color:#f1edf7}
+:root[data-theme="dark"] .registry-demo-field{color:#eee8f5}
+:root[data-theme="dark"] .registry-demo-field input{background:#211e2a;border-color:#ffffff25;color:#fff}
+:root[data-theme="dark"] .registry-demo-card p,:root[data-theme="dark"] .registry-demo-panel p{color:#b9b0c5}
+:root[data-theme="dark"] .registry-code-actions button{color:#d9d1e3;border-color:#ffffff25}
+:root[data-theme="dark"] .registry-code-actions .copy-source{background:#c8b6e8;color:#211c2d}
+:root[data-theme="dark"] .registry-footer{border-color:#ffffff18}
+:root[data-theme="dark"] .registry-footer p,:root[data-theme="dark"] .registry-footer>span{color:#aaa2b4}
+@media(max-width:680px){.registry-top-actions{gap:7px}.registry-theme-toggle{width:33px;height:33px}}
