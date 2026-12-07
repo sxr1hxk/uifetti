@@ -8,17 +8,29 @@ const sponsorUrl = 'https://github.com/sponsors/sxr1hxk';
 const categories = ['All', 'Buttons', 'Forms', 'Feedback', 'Navigation', 'Surfaces'];
 const library = [
   {name:'Magnetic button',cat:'Buttons',tag:'Interaction',desc:'A responsive action with a little pull.',code:'<button class="uf-button">Get started <span>↗</span></button>'},
-  {name:'Glass card',cat:'Surfaces',tag:'Surface',desc:'Layered depth with a quiet glass finish.',code:'<article class="uf-glass-card">A little clarity goes a long way.</article>'},
-  {name:'Command search',cat:'Navigation',tag:'Navigation',desc:'A keyboard-friendly command palette.',code:'<button class="uf-command">⌘ K · Search anything</button>'},
-  {name:'Smart input',cat:'Forms',tag:'Form',desc:'A crisp field with a useful helper state.',code:'<label class="uf-field">Email<input type="email" /></label>'},
-  {name:'Toast stack',cat:'Feedback',tag:'Feedback',desc:'Small, clear messages that get out of the way.',code:'<div role="status" class="uf-toast">Changes saved ✓</div>'},
-  {name:'Segmented tabs',cat:'Navigation',tag:'Navigation',desc:'Compact navigation with an animated indicator.',code:'<div class="uf-segmented">Overview · Activity · Settings</div>'},
-  {name:'Pricing tile',cat:'Surfaces',tag:'Commerce',desc:'A clear plan card with a strong hierarchy.',code:'<article class="uf-plan">Studio · $24 / month</article>'},
-  {name:'Toggle switch',cat:'Forms',tag:'Form',desc:'A tactile switch with an accessible label.',code:'<button role="switch" aria-checked="true">Enable motion</button>'},
-  {name:'Progress rail',cat:'Feedback',tag:'Feedback',desc:'A subtle indicator for longer tasks.',code:'<progress value="72" max="100"></progress>'},
   {name:'Action group',cat:'Buttons',tag:'Interaction',desc:'A compact set of related actions.',code:'<div class="uf-actions"><button>Save</button><button>Share</button></div>'},
+  {name:'Icon button',cat:'Buttons',tag:'Interaction',desc:'A clear icon action with a generous hit area.',code:'<button class="uf-icon-button" aria-label="Open settings">⚙</button>'},
+  {name:'Split button',cat:'Buttons',tag:'Interaction',desc:'A primary action with a secondary menu affordance.',code:'<div class="uf-split"><button>Publish</button><button aria-label="More options">⌄</button></div>'},
+  {name:'Smart input',cat:'Forms',tag:'Form',desc:'A crisp field with a useful helper state.',code:'<label class="uf-field">Email<input type="email" /></label>'},
+  {name:'Toggle switch',cat:'Forms',tag:'Form',desc:'A tactile switch with an accessible label.',code:'<button role="switch" aria-checked="true">Enable motion</button>'},
+  {name:'Checkbox list',cat:'Forms',tag:'Form',desc:'A tidy group for multi-select preferences.',code:'<fieldset class="uf-checkboxes"><label><input type="checkbox" /> Updates</label></fieldset>'},
+  {name:'Select menu',cat:'Forms',tag:'Form',desc:'A compact native select with clear focus styling.',code:'<select class="uf-select"><option>Choose a plan</option></select>'},
+  {name:'Toast stack',cat:'Feedback',tag:'Feedback',desc:'Small, clear messages that get out of the way.',code:'<div role="status" class="uf-toast">Changes saved ✓</div>'},
+  {name:'Progress rail',cat:'Feedback',tag:'Feedback',desc:'A subtle indicator for longer tasks.',code:'<progress value="72" max="100"></progress>'},
+  {name:'Skeleton loader',cat:'Feedback',tag:'Feedback',desc:'A quiet placeholder while content is on its way.',code:'<div class="uf-skeleton" aria-busy="true"></div>'},
+  {name:'Inline alert',cat:'Feedback',tag:'Feedback',desc:'A contextual note with an unmistakable status.',code:'<div role="alert" class="uf-alert">Your changes need review.</div>'},
+  {name:'Command search',cat:'Navigation',tag:'Navigation',desc:'A keyboard-friendly command palette.',code:'<button class="uf-command">⌘ K · Search anything</button>'},
+  {name:'Segmented tabs',cat:'Navigation',tag:'Navigation',desc:'Compact navigation with an animated indicator.',code:'<div class="uf-segmented">Overview · Activity · Settings</div>'},
+  {name:'Breadcrumb trail',cat:'Navigation',tag:'Navigation',desc:'A calm way to show where you are.',code:'<nav aria-label="Breadcrumb">Home / Library / Buttons</nav>'},
+  {name:'Pagination',cat:'Navigation',tag:'Navigation',desc:'A clear way to move through larger collections.',code:'<nav aria-label="Pagination" class="uf-pagination">1 2 3 →</nav>'},
+  {name:'Glass card',cat:'Surfaces',tag:'Surface',desc:'Layered depth with a quiet glass finish.',code:'<article class="uf-glass-card">A little clarity goes a long way.</article>'},
+  {name:'Pricing tile',cat:'Surfaces',tag:'Commerce',desc:'A clear plan card with a strong hierarchy.',code:'<article class="uf-plan">Studio · $24 / month</article>'},
   {name:'Profile cluster',cat:'Surfaces',tag:'Surface',desc:'A social proof pattern with overlapping avatars.',code:'<div class="uf-avatars">••• +8</div>'},
-  {name:'Breadcrumb trail',cat:'Navigation',tag:'Navigation',desc:'A calm way to show where you are.',code:'<nav aria-label="Breadcrumb">Home / Library / Buttons</nav>'}
+  {name:'Stat card',cat:'Surfaces',tag:'Surface',desc:'A focused number with a useful supporting label.',code:'<article class="uf-stat"><strong>84%</strong><span>Completion</span></article>'},
+  {name:'Tooltip',cat:'Feedback',tag:'Feedback',desc:'A small contextual hint for secondary details.',code:'<button class="uf-tooltip" aria-describedby="tip">Info<span id="tip">More details</span></button>'},
+  {name:'Accordion',cat:'Navigation',tag:'Navigation',desc:'Progressive disclosure that keeps long pages calm.',code:'<details class="uf-accordion"><summary>Read more</summary><p>Details here.</p></details>'},
+  {name:'Modal dialog',cat:'Surfaces',tag:'Surface',desc:'A focused overlay for important decisions.',code:'<dialog class="uf-dialog" open>Confirm your choice</dialog>'},
+  {name:'Empty state',cat:'Surfaces',tag:'Surface',desc:'A helpful next step when there is nothing to show.',code:'<section class="uf-empty">Nothing here yet · Create new</section>'}
 ];
 
 function Orb() {
@@ -111,7 +123,7 @@ function Home() {
         <Reveal className="collection-heading"><div><div className="section-kicker">02 / THE COLLECTION</div><h2>Good things,<br/><em>well built.</em></h2></div><p>Useful patterns. Expressive details.<br/>Nothing here is just taking up space.</p></Reveal>
         <div className="filter-row" role="tablist" aria-label="Filter components">{categories.map(cat=><button key={cat} className={active===cat?'filter active-filter':'filter'} onClick={()=>setActive(cat)} role="tab" aria-selected={active===cat}>{cat}<span>{cat==='All'?'12':library.filter(x=>x.cat===cat).length.toString().padStart(2,'0')}</span></button>)}</div>
         <motion.div layout className="component-grid">{shown.map((item,i)=><motion.article layout key={item.name} className="component-card" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.35,delay:i*.035}}><div className="component-preview"><span className="preview-index">UF / {String(library.indexOf(item)+1).padStart(2,'0')}</span>{item.cat==='Buttons'?<button className="preview-cta" onClick={()=>setToast(true)}>Try interaction <ArrowUpRight size={13}/></button>:item.cat==='Forms'?<label className="preview-toggle"><input type="checkbox" defaultChecked/><span className="toggle-track"/><b>Enabled</b></label>:item.cat==='Feedback'?<div className="preview-toast"><Check size={14}/> All changes saved</div>:item.cat==='Navigation'?<div className="preview-tabs"><span>Overview</span><b>Activity</b><span>Settings</span></div>:<div className="preview-glass"><SparkleIcon size={22}/><b>Made with intent.</b><small>JUST THE RIGHT AMOUNT</small></div>}</div><div className="component-info"><div><span className="component-tag">{item.tag}</span><h3>{item.name}</h3><p>{item.desc}</p></div><button className="copy-button" title="Copy markup" onClick={async()=>{try{await navigator.clipboard.writeText(item.code);setToast(true)}catch{}}}><Copy size={14}/></button></div></motion.article>)}</motion.div>
-        <div className="collection-bottom"><span>SHOWING {shown.length} OF 12 PATTERNS</span><a className="line-link" href="components.html">Browse all components <ArrowUpRight size={15}/></a></div>
+        <div className="collection-bottom"><span>SHOWING {shown.length} OF 24 PATTERNS</span><a className="line-link" href="components.html">Browse all components <ArrowUpRight size={15}/></a></div>
       </div></section>
 
       <section className="install-section shell"><Reveal className="install-copy"><div className="section-kicker">03 / START BUILDING</div><h2>From first idea<br/>to <em>first commit.</em></h2><p>Get the toolkit into your project and get straight to the good part.</p><a href="docs.html" className="line-link">Installation guide <ArrowUpRight size={15}/></a></Reveal><Reveal delay={.12} className="terminal"><div className="terminal-top"><span><i/> <i/> <i/></span><small>YOUR TERMINAL</small><span>01 / 01</span></div><div className="terminal-body"><span className="terminal-muted"># start something good</span><div><b>$</b> npm create uifetti@latest</div><button onClick={copy} aria-label="Copy install command">{copied?<Check size={16}/>:<Copy size={16}/>}<span>{copied?'COPIED':'COPY'}</span></button></div><div className="terminal-foot"><span><Zap size={13}/> QUICK SETUP</span><span>MADE FOR YOUR WORKFLOW</span></div></Reveal></section>
