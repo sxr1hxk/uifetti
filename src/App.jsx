@@ -1,0 +1,154 @@
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Float, MeshDistortMaterial, OrbitControls, Sparkles } from '@react-three/drei';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Code2, Copy, Heart, Layers3, Menu, MousePointer2, Package, Search, Sparkles as SparkleIcon, X, Zap } from 'lucide-react';
+
+const sponsorUrl = 'https://github.com/sponsors/sxr1hxk';
+const categories = ['All', 'Buttons', 'Forms', 'Feedback', 'Navigation', 'Surfaces'];
+const library = [
+  {name:'Magnetic button',cat:'Buttons',tag:'Interaction',desc:'A responsive action with a little pull.',code:'<button class="uf-button">Get started <span>↗</span></button>'},
+  {name:'Glass card',cat:'Surfaces',tag:'Surface',desc:'Layered depth with a quiet glass finish.',code:'<article class="uf-glass-card">A little clarity goes a long way.</article>'},
+  {name:'Command search',cat:'Navigation',tag:'Navigation',desc:'A keyboard-friendly command palette.',code:'<button class="uf-command">⌘ K · Search anything</button>'},
+  {name:'Smart input',cat:'Forms',tag:'Form',desc:'A crisp field with a useful helper state.',code:'<label class="uf-field">Email<input type="email" /></label>'},
+  {name:'Toast stack',cat:'Feedback',tag:'Feedback',desc:'Small, clear messages that get out of the way.',code:'<div role="status" class="uf-toast">Changes saved ✓</div>'},
+  {name:'Segmented tabs',cat:'Navigation',tag:'Navigation',desc:'Compact navigation with an animated indicator.',code:'<div class="uf-segmented">Overview · Activity · Settings</div>'},
+  {name:'Pricing tile',cat:'Surfaces',tag:'Commerce',desc:'A clear plan card with a strong hierarchy.',code:'<article class="uf-plan">Studio · $24 / month</article>'},
+  {name:'Toggle switch',cat:'Forms',tag:'Form',desc:'A tactile switch with an accessible label.',code:'<button role="switch" aria-checked="true">Enable motion</button>'},
+  {name:'Progress rail',cat:'Feedback',tag:'Feedback',desc:'A subtle indicator for longer tasks.',code:'<progress value="72" max="100"></progress>'},
+  {name:'Action group',cat:'Buttons',tag:'Interaction',desc:'A compact set of related actions.',code:'<div class="uf-actions"><button>Save</button><button>Share</button></div>'},
+  {name:'Profile cluster',cat:'Surfaces',tag:'Surface',desc:'A social proof pattern with overlapping avatars.',code:'<div class="uf-avatars">••• +8</div>'},
+  {name:'Breadcrumb trail',cat:'Navigation',tag:'Navigation',desc:'A calm way to show where you are.',code:'<nav aria-label="Breadcrumb">Home / Library / Buttons</nav>'}
+];
+
+function Orb() {
+  const mesh = useRef();
+  useFrame((state, delta) => {
+    if (!mesh.current) return;
+    mesh.current.rotation.y += delta * 0.16;
+    mesh.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.24) * 0.12;
+  });
+  return <Float speed={1.25} rotationIntensity={0.22} floatIntensity={0.42}>
+    <mesh ref={mesh} scale={1.62}>
+      <icosahedronGeometry args={[1, 32]} />
+      <MeshDistortMaterial color="#8ea9d4" roughness={0.16} metalness={0.82} distort={0.34} speed={1.45} radius={1} />
+    </mesh>
+    <mesh scale={2.04}>
+      <icosahedronGeometry args={[1, 2]} />
+      <meshBasicMaterial color="#d9e7ff" wireframe transparent opacity={0.16} />
+    </mesh>
+  </Float>;
+}
+
+function Scene() {
+  return <div className="scene" aria-label="Animated abstract 3D Uifetti sculpture">
+    <Canvas camera={{position:[0,0,6.2], fov:42}} dpr={[1,1.7]}>
+      <ambientLight intensity={0.7} />
+      <pointLight position={[4,4,5]} intensity={26} color="#c9ddff" />
+      <pointLight position={[-4,-2,1]} intensity={13} color="#4d7fcb" />
+      <Suspense fallback={null}><Orb /><Sparkles count={95} scale={7} size={1.5} speed={0.24} opacity={0.55} /></Suspense>
+      <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.38} minPolarAngle={1.1} maxPolarAngle={2.05} />
+    </Canvas>
+    <span className="scene-caption scene-caption-top">FIG. 001 — FORM IN MOTION</span>
+    <span className="scene-caption scene-caption-bottom">DRAG TO EXPLORE <MousePointer2 size={12}/></span>
+  </div>;
+}
+
+function Header({page='home'}) {
+  const [open,setOpen] = useState(false);
+  return <header className="topbar">
+    <a className="brand" href="./"><span className="brand-mark">u.</span><span>uifetti<span className="brand-dot">.</span></span></a>
+    <nav className={open?'nav-links nav-open':'nav-links'}>
+      <a className={page==='home'?'active':''} href="./">Overview</a>
+      <a className={page==='components'?'active':''} href="components.html">Components <span className="nav-count">24</span></a>
+      <a href="docs.html">Documentation</a><a href="pricing.html">Pricing</a>
+    </nav>
+    <div className="top-actions">
+      <a className="sponsor-button" href={sponsorUrl} target="_blank" rel="noreferrer"><Heart size={14} fill="currentColor"/> Sponsor <ArrowUpRight size={14}/></a>
+      <button className="mobile-menu" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
+    </div>
+  </header>;
+}
+
+function Reveal({children,delay=0,className=''}) {
+  return <motion.div className={className} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:0.16}} transition={{duration:0.65,delay,ease:[0.22,1,0.36,1]}}>{children}</motion.div>;
+}
+
+function Home() {
+  const [active,setActive] = useState('All');
+  const [toast,setToast] = useState(false);
+  const [email,setEmail] = useState('');
+  const [copied,setCopied] = useState(false);
+  const shown = library.filter(item=>active==='All'||item.cat===active);
+  const {scrollYProgress} = useScroll();
+  const scaleX = useSpring(scrollYProgress,{stiffness:120,damping:28,restDelta:0.001});
+  const copy = async () => {try {await navigator.clipboard.writeText('npm create uifetti@latest');setCopied(true);setTimeout(()=>setCopied(false),1800)}catch{setCopied(false)}};
+  return <><motion.div className="scroll-progress" style={{scaleX}}/><Header/>
+    <main>
+      <section className="hero shell">
+        <div className="hero-copy">
+          <motion.div className="eyebrow" initial={{opacity:0,x:-16}} animate={{opacity:1,x:0}} transition={{delay:.12}}><span className="eyebrow-line"/> THE COMPONENT STUDIO <span className="eyebrow-year">INDEPENDENT EDITION / 2026</span></motion.div>
+          <motion.h1 initial={{opacity:0,y:26}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.18}}>Interfaces,<br/><em>considered.</em></motion.h1>
+          <motion.p className="hero-lede" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.36}}>A sharper starting point for the things you build. Expressive React components, thoughtful motion, and details that make the difference.</motion.p>
+          <motion.div className="hero-actions" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.48}}>
+            <a className="button button-primary" href="components.html">Explore the library <ArrowUpRight size={16}/></a>
+            <a className="quiet-link" href="docs.html">Read the docs <ArrowRight size={15}/></a>
+          </motion.div>
+          <motion.div className="hero-meta" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.7}}><span><i className="live-dot"/> BUILT FOR THE DETAILS</span><span>REACT + THREE.JS</span><span>OPEN SOURCE CORE</span></motion.div>
+        </div>
+        <Reveal className="hero-visual"><Scene/><div className="visual-index"><span>U / 001</span><span>THE SHAPE OF GOOD UI</span></div><div className="floating-label"><span className="floating-icon"><SparkleIcon size={16}/></span><span><b>Made to move</b><small>INTERACTION, WITH INTENTION</small></span><span className="floating-pulse"/></div></Reveal>
+        <div className="hero-vertical">A TOOLKIT FOR THE CURIOUS <span>✳</span></div>
+      </section>
+
+      <section className="ticker" aria-label="Uifetti principles"><div className="ticker-track">{Array.from({length:2}).map((_,i)=><React.Fragment key={i}>{['LESS NOISE','BETTER DEFAULTS','GOOD MOTION','CLEAR STATES','MORE CHARACTER','BUILT TO SHIP'].map((x,j)=><span key={x+i}>{x}<i>✳</i></span>)}</React.Fragment>)}</div></section>
+
+      <section className="intro-section shell">
+        <Reveal><div className="section-kicker">01 / THE POINT OF VIEW</div><h2>Not just components.<br/><em>A point of view.</em></h2></Reveal>
+        <Reveal delay={.12} className="intro-aside"><p>Uifetti brings design taste and frontend craft into the same room. Start with a strong foundation, then make it unmistakably yours.</p><a className="line-link" href="docs.html">Get to know the system <ArrowUpRight size={15}/></a></Reveal>
+      </section>
+
+      <section className="collection-section" id="collection"><div className="shell">
+        <Reveal className="collection-heading"><div><div className="section-kicker">02 / THE COLLECTION</div><h2>Good things,<br/><em>well built.</em></h2></div><p>Useful patterns. Expressive details.<br/>Nothing here is just taking up space.</p></Reveal>
+        <div className="filter-row" role="tablist" aria-label="Filter components">{categories.map(cat=><button key={cat} className={active===cat?'filter active-filter':'filter'} onClick={()=>setActive(cat)} role="tab" aria-selected={active===cat}>{cat}<span>{cat==='All'?'12':library.filter(x=>x.cat===cat).length.toString().padStart(2,'0')}</span></button>)}</div>
+        <motion.div layout className="component-grid">{shown.map((item,i)=><motion.article layout key={item.name} className="component-card" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.35,delay:i*.035}}><div className="component-preview"><span className="preview-index">UF / {String(library.indexOf(item)+1).padStart(2,'0')}</span>{item.cat==='Buttons'?<button className="preview-cta" onClick={()=>setToast(true)}>Try interaction <ArrowUpRight size={13}/></button>:item.cat==='Forms'?<label className="preview-toggle"><input type="checkbox" defaultChecked/><span className="toggle-track"/><b>Enabled</b></label>:item.cat==='Feedback'?<div className="preview-toast"><Check size={14}/> All changes saved</div>:item.cat==='Navigation'?<div className="preview-tabs"><span>Overview</span><b>Activity</b><span>Settings</span></div>:<div className="preview-glass"><SparkleIcon size={22}/><b>Made with intent.</b><small>JUST THE RIGHT AMOUNT</small></div>}</div><div className="component-info"><div><span className="component-tag">{item.tag}</span><h3>{item.name}</h3><p>{item.desc}</p></div><button className="copy-button" title="Copy markup" onClick={async()=>{try{await navigator.clipboard.writeText(item.code);setToast(true)}catch{}}}><Copy size={14}/></button></div></motion.article>)}</motion.div>
+        <div className="collection-bottom"><span>SHOWING {shown.length} OF 12 PATTERNS</span><a className="line-link" href="components.html">Browse all components <ArrowUpRight size={15}/></a></div>
+      </div></section>
+
+      <section className="install-section shell"><Reveal className="install-copy"><div className="section-kicker">03 / START BUILDING</div><h2>From first idea<br/>to <em>first commit.</em></h2><p>Get the toolkit into your project and get straight to the good part.</p><a href="docs.html" className="line-link">Installation guide <ArrowUpRight size={15}/></a></Reveal><Reveal delay={.12} className="terminal"><div className="terminal-top"><span><i/> <i/> <i/></span><small>YOUR TERMINAL</small><span>01 / 01</span></div><div className="terminal-body"><span className="terminal-muted"># start something good</span><div><b>$</b> npm create uifetti@latest</div><button onClick={copy} aria-label="Copy install command">{copied?<Check size={16}/>:<Copy size={16}/>}<span>{copied?'COPIED':'COPY'}</span></button></div><div className="terminal-foot"><span><Zap size={13}/> QUICK SETUP</span><span>MADE FOR YOUR WORKFLOW</span></div></Reveal></section>
+
+      <section className="sponsor-band"><div className="shell sponsor-inner"><div><div className="section-kicker">INDEPENDENT BY DESIGN</div><h2>Good tools grow<br/>with <em>good people.</em></h2><p>If Uifetti makes your work a little better, help keep it growing.</p></div><a className="sponsor-large" href={sponsorUrl} target="_blank" rel="noreferrer"><Heart size={17} fill="currentColor"/> Support the project <ArrowUpRight size={18}/></a><span className="sponsor-star">✳</span></div></section>
+    </main>
+    <Footer/>
+    <AnimatePresence>{toast&&<motion.div className="toast-pop" initial={{opacity:0,y:18,scale:.96}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:10}}><Check size={15}/> Nice. Interaction received.<button onClick={()=>setToast(false)} aria-label="Dismiss notification"><X size={14}/></button></motion.div>}</AnimatePresence>
+  </>;
+}
+
+function ComponentsPage() {
+  const [query,setQuery]=useState('');
+  const [active,setActive]=useState('All');
+  const filtered=library.filter(x=>(active==='All'||x.cat===active)&&x.name.toLowerCase().includes(query.toLowerCase()));
+  return <><Header page="components"/><main className="subpage shell"><div className="section-kicker">THE UIFETTI LIBRARY / 001</div><h1>Components,<br/><em>with character.</em></h1><p className="subpage-lede">A growing set of expressive patterns for interfaces that feel considered. Browse, inspect, and make them yours.</p><div className="library-toolbar"><div className="search-box"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a component..." aria-label="Search components"/></div><div className="library-filters">{categories.map(c=><button key={c} onClick={()=>setActive(c)} className={active===c?'active-filter':''}>{c}</button>)}</div></div><div className="component-grid">{filtered.map((item,i)=><Reveal key={item.name} delay={i*.025}><article className="component-card"><div className="component-preview"><span className="preview-index">UF / {String(i+1).padStart(2,'0')}</span><div className="preview-glass"><Layers3 size={22}/><b>{item.name}</b><small>{item.cat.toUpperCase()}</small></div></div><div className="component-info"><div><span className="component-tag">{item.tag}</span><h3>{item.name}</h3><p>{item.desc}</p><code>{item.code}</code></div><button className="copy-button" onClick={()=>navigator.clipboard?.writeText(item.code)}><Copy size={14}/></button></div></article></Reveal>)}</div>{filtered.length===0&&<p className="empty-state">No matches. Try a different search.</p>}</main><Footer/></>;
+}
+
+function SimplePage({type}) {
+ const content={
+ docs:{kicker:'THE FIELD GUIDE',title:'Make it yours.',lead:'A small set of principles and practical steps to get Uifetti into your workflow.',items:[['01 / Install','npm create uifetti@latest','Start with the CLI scaffold, then review the generated files before adding them to your app.'],['02 / Compose','Build with React','Use the component patterns as a foundation. Keep the semantics, tune the details, and make the experience your own.'],['03 / Ship','Polish the states','Check keyboard access, reduced motion, loading states and small screens before shipping.']]},
+ pricing:{kicker:'SIMPLE BY DESIGN',title:'Start free.',lead:'The core collection is open source. Premium is on the roadmap — no pretend checkout, no fake scarcity.',items:[['FREE / AVAILABLE','Core component collection','Browse and adapt the starter patterns under the MIT license.'],['STUDIO / PLANNED','Expanded component system','A future paid tier with deeper variants, templates and team workflows.'],['SUPPORT / OPEN','Sponsor the project','Help fund the time and care that goes into building independent tools.']]},
+ faq:{kicker:'A FEW GOOD ANSWERS',title:'Good questions.',lead:'A little clarity before you get building.',items:[['Is Uifetti free?','The core collection is open source.','The current starter patterns are available under the MIT license.'],['Is Premium available?','Not yet.','Premium is planned, but there is no payment system or paid tier live today.'],['Can I contribute?','Absolutely.','Use the project feedback link in the repository to suggest patterns, report issues or contribute improvements.']]}
+ }[type];
+ return <><Header page={type}/><main className="subpage shell"><div className="section-kicker">{content.kicker}</div><h1>{content.title.split(' ')[0]}<br/><em>{content.title.split(' ').slice(1).join(' ')}</em></h1><p className="subpage-lede">{content.lead}</p><div className="simple-list">{content.items.map((it,i)=><Reveal key={it[0]}><article><span>{it[0]}</span><h2>{it[1]}</h2><p>{it[2]}</p></article></Reveal>)}</div></main><Footer/></>;
+}
+
+function Footer() {
+ return <footer className="footer"><div className="shell footer-main"><div><a className="brand footer-brand" href="./"><span className="brand-mark">u.</span><span>uifetti<span className="brand-dot">.</span></span></a><p>Interfaces, considered.<br/>Built for the love of the details.</p><a className="footer-sponsor" href={sponsorUrl} target="_blank" rel="noreferrer"><Heart size={14} fill="currentColor"/> Sponsor the project <ArrowUpRight size={13}/></a></div><div className="footer-col"><span>EXPLORE</span><a href="components.html">Components</a><a href="docs.html">Documentation</a><a href="pricing.html">Pricing</a></div><div className="footer-col"><span>PROJECT</span><a href="faq.html">FAQ</a><a href="https://github.com/sxr1hxk/uifetti" target="_blank" rel="noreferrer">Repository <ArrowUpRight size={12}/></a><a href="https://github.com/sxr1hxk/uifetti/issues" target="_blank" rel="noreferrer">Feedback <ArrowUpRight size={12}/></a></div><div className="footer-manifesto">Make it<br/><em>matter.</em><span>INDEPENDENTLY MADE · OPEN TO IDEAS</span></div></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} UIFETTI. MIT LICENSE.</span><span>MADE WITH INTENTION <b>✳</b></span></div></footer>;
+}
+
+export default function App() {
+ const path=window.location.pathname;
+ useEffect(()=>{document.documentElement.classList.add('app-ready');},[]);
+ if(path.endsWith('components.html')) return <ComponentsPage/>;
+ if(path.endsWith('docs.html')) return <SimplePage type="docs"/>;
+ if(path.endsWith('pricing.html')) return <SimplePage type="pricing"/>;
+ if(path.endsWith('faq.html')) return <SimplePage type="faq"/>;
+ return <Home/>;
+}
