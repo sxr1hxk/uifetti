@@ -73,3 +73,16 @@ test("CLI scaffolds starter files and refuses to overwrite an existing folder", 
     fs.rmSync(temp, { recursive: true, force: true });
   }
 });
+
+test("component atelier exposes 100 patterns and React/Vue source", () => {
+  const catalog = read("src/catalog.js");
+  const page = read("src/CatalogPage.jsx");
+  assert.match(catalog, /export const catalog = \[/);
+  assert.match(catalog, /export function componentSource/);
+  assert.match(page, /setFramework\('vue'\)/);
+  assert.match(page, /setFramework\('react'\)/);
+  assert.match(page, /100 component patterns/i);
+  const entries = [...catalog.matchAll(/"index": (\d+)/g)].map(match => Number(match[1]));
+  assert.equal(entries.length, 100);
+  assert.equal(Math.max(...entries), 100);
+});
