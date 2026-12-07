@@ -5,6 +5,7 @@ import { catalog, categories, componentSource } from './catalog.js';
 function Demo({ item }) {
   const [active, setActive] = useState(false);
   const [value, setValue] = useState('');
+  const [progress,setProgress] = useState(68);
   if (item.kind === 'input') return <label className="registry-demo-field"><span>{item.name}</span><input value={value} onChange={e=>setValue(e.target.value)} placeholder="Type something…" /><small>{value.length} characters</small></label>;
   if (item.kind === 'action') return <button className="registry-demo-action" onClick={()=>setActive(v=>!v)}>{active ? 'Nice. That worked.' : item.name}<ArrowUpRight size={14}/></button>;
   if (item.kind === 'disclosure' || item.kind === 'tabs') return <div className="registry-demo-panel"><button onClick={()=>setActive(v=>!v)}>{item.name}<span>{active?'−':'+'}</span></button>{active&&<p>A little interaction makes a big difference.</p>}</div>;
@@ -20,7 +21,6 @@ export default function CatalogPage() {
   const [selected,setSelected] = useState(catalog[0]);
   const [copied,setCopied] = useState(false);
   const [showCode,setShowCode] = useState(false);
-  const [progress,setProgress] = useState(68);
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';window.localStorage.setItem('uifetti-theme',dark?'dark':'light');},[dark]);
   const filtered = useMemo(()=>catalog.filter(item=>(category==='All'||item.category===category)&&[item.name,item.description,item.category].some(v=>v.toLowerCase().includes(query.toLowerCase()))),[category,query]);
   useEffect(()=>{if(filtered.length && !filtered.some(item=>item.id===selected.id)){setSelected(filtered[0]);setShowCode(false);}},[filtered,selected.id]);
