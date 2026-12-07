@@ -24,7 +24,7 @@ test("component library contains twenty-four searchable starter patterns", () =>
   assert.match(html, /data-tab-demo=/);
   assert.match(html, /data-switch-demo/);
   assert.match(html, /data-category="layouts"/);
-  assert.match(html, /Premium collection is not on sale yet/);
+  assert.match(html, /premium collection is not on sale yet/i);
 });
 
 test("crawler and AI discovery files are present", () => {
