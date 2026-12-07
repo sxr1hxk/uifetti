@@ -1,10 +1,10 @@
 # Uifetti
-> Interfaces, considered. A React component studio for the modern web.
+> Good interfaces start here. A React + Vue component atelier.
 
 ## Project
 - Website: https://sxr1hxk.github.io/uifetti/
 - Repository: https://github.com/sxr1hxk/uifetti
-- License: MIT
+- License: MIT for the current repository starter code
 
 ## Pages
 - Overview: /
@@ -14,15 +14,18 @@
 - FAQs: /faq.html
 
 ## Technology
-- React 18 and Vite
+- React 18 and Vite for the website
+- React JSX and Vue 3 Composition API starter source in the component catalog
 - Three.js through React Three Fiber and Drei
-- Framer Motion and Lucide React
-- Nohemi typeface, navy background and white typography
+- Framer Motion, CSS motion and Lucide React
+- DM Sans and Playfair Display typography
+- 100 component patterns with search, category filters, interactive previews and copyable source
 
 ## Conventions
 - Prefer semantic HTML, accessible names, keyboard focus and reduced-motion support.
-- CSS starter classes use the uf- prefix.
-- Snippets are starting points; adapt and test them in the target application.
+- CSS starter classes use the uf- prefix where applicable.
+- Snippets are starting points, not a claim that every pattern is a fully audited production primitive.
+- Review focus management, keyboard behavior, validation, responsive states and dependencies before shipping.
 - The 3D hero is decorative; core navigation and content remain usable without WebGL.
 
 ## AI agent guidance
