@@ -38,7 +38,7 @@ npx github:sxr1hxk/uifetti init
 This copies the starter files into ./uifetti. Review the generated files before importing them into an application.
 
 ## Status and scope
-This is an early public component-library release. The current collection contains eight starter patterns and illustrative copy-ready HTML snippets. Premium is planned but is not available for purchase. There is no payment processing, account system, analytics backend or admin dashboard.
+This is an early public component-library release. The current collection contains twenty-four starter patterns and illustrative copy-ready HTML snippets. Premium is planned but is not available for purchase. There is no payment processing, account system, analytics backend or admin dashboard.
 
 GitHub Pages is static hosting. A secure management dashboard must be implemented separately with server-side authentication and authorization; hiding a route or checking a password in browser JavaScript is not security.
 
