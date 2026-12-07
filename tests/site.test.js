@@ -1,7 +1,9 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
+const { spawnSync } = require("node:child_process");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
@@ -11,15 +13,16 @@ test("all public pages exist and share the design system", () => {
     assert.match(html, /assets\/uifetti\.css/);
     assert.match(html, /<title>/);
     assert.match(html, /<main>/);
+    assert.match(html, /assets\/favicon\.svg/);
   }
 });
 
-test("component library contains twelve named starter patterns", () => {
+test("component library contains twelve searchable starter patterns", () => {
   const html = read("components.html");
-  const count = (html.match(/class="library-item"/g) || []).length;
-  assert.equal(count, 12);
+  assert.equal((html.match(/class="library-item"/g) || []).length, 12);
   assert.match(html, /data-copy=/);
-  assert.match(html, /category-tab/);
+  assert.match(html, /data-category="layouts"/);
+  assert.match(html, /Premium collection is not on sale yet/);
 });
 
 test("crawler and AI discovery files are present", () => {
@@ -34,4 +37,17 @@ test("starter package and CLI are present", () => {
   assert.equal(pkg.bin.uifetti, "bin/uifetti.js");
   assert.ok(fs.existsSync(path.join(root, "packages/ui/uifetti.css")));
   assert.match(read("bin/uifetti.js"), /fs\.cpSync/);
+});
+
+test("CLI scaffolds starter files and refuses to overwrite an existing folder", () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "uifetti-test-"));
+  try {
+    const first = spawnSync(process.execPath, [path.join(root, "bin/uifetti.js"), "init"], { cwd: temp, encoding: "utf8" });
+    assert.equal(first.status, 0, first.stderr);
+    assert.ok(fs.existsSync(path.join(temp, "uifetti", "uifetti.css")));
+    const second = spawnSync(process.execPath, [path.join(root, "bin/uifetti.js"), "init"], { cwd: temp, encoding: "utf8" });
+    assert.notEqual(second.status, 0);
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
 });
