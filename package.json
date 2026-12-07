@@ -1,0 +1,16 @@
+{
+  "name": "uifetti",
+  "version": "0.1.0",
+  "description": "A considered component collection for the modern web",
+  "license": "MIT",
+  "bin": {
+    "uifetti": "bin/uifetti.js"
+  },
+  "files": [
+    "bin",
+    "packages"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}
