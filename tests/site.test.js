@@ -16,7 +16,7 @@ test("all public routes mount the shared React application", () => {
   }
 });
 
-test("Uifetti uses React, Three.js, motion and the Nohemi typeface", () => {
+test("Uifetti uses React, Three.js, motion and the current design system", () => {
   const pkg = JSON.parse(read("package.json"));
   for (const dependency of ["react", "react-dom", "three", "@react-three/fiber", "@react-three/drei", "framer-motion"]) {
     assert.ok(pkg.dependencies[dependency], dependency + " dependency is required");
@@ -24,8 +24,12 @@ test("Uifetti uses React, Three.js, motion and the Nohemi typeface", () => {
   assert.match(read("src/App.jsx"), /<Canvas/);
   assert.match(read("src/App.jsx"), /MeshDistortMaterial/);
   assert.match(read("src/App.jsx"), /motion\./);
-  assert.match(read("src/styles.css"), /Nohemi/);
-  assert.match(read("src/styles.css"), /#07152d/);
+  assert.match(read("src/styles.css"), /Inter/);
+  assert.match(read("src/styles.css"), /General Sans/);
+  assert.match(read("src/styles.css"), /#0033ff/i);
+  assert.match(read("src/styles.css"), /data-theme="dark"/);
+  assert.match(read("src/App.jsx"), /Switch to dark theme/);
+  assert.match(read("src/App.jsx"), /Design better\. Build boldly\./);
 });
 
 test("library filters, search, clipboard and sponsor action are wired", () => {
