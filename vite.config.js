@@ -1,8 +1,8 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import { resolve } from 'node:path';
+const { defineConfig } = require('vite');
+const react = require('@vitejs/plugin-react');
+const path = require('node:path');
 
-export default defineConfig({
+module.exports = defineConfig({
   plugins: [react()],
   base: '/uifetti/',
   build: {
@@ -10,11 +10,11 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        home: resolve(__dirname, 'index.html'),
-        components: resolve(__dirname, 'components.html'),
-        docs: resolve(__dirname, 'docs.html'),
-        pricing: resolve(__dirname, 'pricing.html'),
-        faq: resolve(__dirname, 'faq.html')
+        home: path.resolve(process.cwd(), 'index.html'),
+        components: path.resolve(process.cwd(), 'components.html'),
+        docs: path.resolve(process.cwd(), 'docs.html'),
+        pricing: path.resolve(process.cwd(), 'pricing.html'),
+        faq: path.resolve(process.cwd(), 'faq.html')
       }
     }
   }
