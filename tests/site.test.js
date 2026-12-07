@@ -81,7 +81,7 @@ test("component atelier exposes 100 patterns and React/Vue source", () => {
   assert.match(catalog, /export function componentSource/);
   assert.match(page, /setFramework\('vue'\)/);
   assert.match(page, /setFramework\('react'\)/);
-  assert.match(page, /100 component patterns/i);
+  assert.match(page, /COMPONENT PATTERNS/);
   const entries = [...catalog.matchAll(/"index": (\d+)/g)].map(match => Number(match[1]));
   assert.equal(entries.length, 100);
   assert.equal(Math.max(...entries), 100);
