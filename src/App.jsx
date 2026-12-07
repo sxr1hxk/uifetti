@@ -43,11 +43,11 @@ function Orb() {
   return <Float speed={1.25} rotationIntensity={0.22} floatIntensity={0.42}>
     <mesh ref={mesh} scale={1.62}>
       <icosahedronGeometry args={[1, 32]} />
-      <MeshDistortMaterial color="#8ea9d4" roughness={0.16} metalness={0.82} distort={0.34} speed={1.45} radius={1} />
+      <MeshDistortMaterial color="#cba6f7" roughness={0.16} metalness={0.82} distort={0.34} speed={1.45} radius={1} />
     </mesh>
     <mesh scale={2.04}>
       <icosahedronGeometry args={[1, 2]} />
-      <meshBasicMaterial color="#d9e7ff" wireframe transparent opacity={0.16} />
+      <meshBasicMaterial color="#0033ff" wireframe transparent opacity={0.16} />
     </mesh>
   </Float>;
 }
@@ -56,8 +56,8 @@ function Scene() {
   return <div className="scene" aria-label="Animated abstract 3D Uifetti sculpture">
     <Canvas camera={{position:[0,0,6.2], fov:42}} dpr={[1,1.7]}>
       <ambientLight intensity={0.7} />
-      <pointLight position={[4,4,5]} intensity={26} color="#c9ddff" />
-      <pointLight position={[-4,-2,1]} intensity={13} color="#4d7fcb" />
+      <pointLight position={[4,4,5]} intensity={26} color="#ffffff" />
+      <pointLight position={[-4,-2,1]} intensity={13} color="#cba6f7" />
       <Suspense fallback={null}><Orb /><Sparkles count={95} scale={7} size={1.5} speed={0.24} opacity={0.55} /></Suspense>
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.38} minPolarAngle={1.1} maxPolarAngle={2.05} />
     </Canvas>
@@ -145,7 +145,7 @@ function ComponentsPage() {
 
 function SimplePage({type}) {
  const content={
- docs:{kicker:'THE FIELD GUIDE',title:'Make it yours.',lead:'A small set of principles and practical steps to get Uifetti into your workflow.',items:[['01 / Install','npm create uifetti@latest','Start with the CLI scaffold, then review the generated files before adding them to your app.'],['02 / Compose','Build with React','Use the component patterns as a foundation. Keep the semantics, tune the details, and make the experience your own.'],['03 / Ship','Polish the states','Check keyboard access, reduced motion, loading states and small screens before shipping.']]},
+ docs:{kicker:'THE FIELD GUIDE',title:'Make it yours.',lead:'A small set of principles and practical steps to get Uifetti into your workflow.',items:[['01 / Install','npx github:sxr1hxk/uifetti init','Run the experimental GitHub CLI scaffold, then review the generated files before adding them to your app.'],['02 / Compose','Build with React','Use the component patterns as a foundation. Keep the semantics, tune the details, and make the experience your own.'],['03 / Ship','Polish the states','Check keyboard access, reduced motion, loading states and small screens before shipping.']]},
  pricing:{kicker:'SIMPLE BY DESIGN',title:'Start free.',lead:'The core collection is open source. Premium is on the roadmap — no pretend checkout, no fake scarcity.',items:[['FREE / AVAILABLE','Core component collection','Browse and adapt the starter patterns under the MIT license.'],['STUDIO / PLANNED','Expanded component system','A future paid tier with deeper variants, templates and team workflows.'],['SUPPORT / OPEN','Sponsor the project','Help fund the time and care that goes into building independent tools.']]},
  faq:{kicker:'A FEW GOOD ANSWERS',title:'Good questions.',lead:'A little clarity before you get building.',items:[['Is Uifetti free?','The core collection is open source.','The current starter patterns are available under the MIT license.'],['Is Premium available?','Not yet.','Premium is planned, but there is no payment system or paid tier live today.'],['Can I contribute?','Absolutely.','Use the project feedback link in the repository to suggest patterns, report issues or contribute improvements.']]}
  }[type];
