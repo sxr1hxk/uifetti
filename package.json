@@ -4,7 +4,13 @@
   "private": true,
   "description": "A considered React and Three.js component library for the modern web",
   "license": "MIT",
-  "type": "module",
+  "bin": {
+    "uifetti": "bin/uifetti.js"
+  },
+  "files": [
+    "bin",
+    "packages"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
