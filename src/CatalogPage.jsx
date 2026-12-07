@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowDownToLine, ArrowUpRight, Check, Code2, Copy, Layers3, Search, Sparkles } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, Check, Code2, Copy, Layers3, Moon, Search, Sparkles, Sun } from 'lucide-react';
 import { catalog, categories, componentSource } from './catalog.js';
 
 function Demo({ item }) {
@@ -24,9 +24,9 @@ export default function CatalogPage() {
   async function copySource(){try{await navigator.clipboard.writeText(source);setCopied(true);setTimeout(()=>setCopied(false),1600)}catch{setCopied(false)}}
   return <div className="registry-page">
     <header className="registry-topbar">
-      <a className="registry-brand" href="./"><span className="registry-brandmark"><Sparkles size={17}/></span>uifetti<span>.</span></a>
+      <a className="registry-brand" href="./"><img className="registry-brandmark" src="./assets/brand-mark.svg" alt="" />uifetti<span>.</span></a>
       <nav><a href="./">Overview</a><a className="current" href="components.html">Components <i>100</i></a><a href="docs.html">Documentation</a><a href="pricing.html">Pricing</a></nav>
-      <a className="registry-top-cta" href="https://github.com/sxr1hxk/uifetti" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a>
+      <div className="registry-top-actions"><button className="registry-theme-toggle" onClick={()=>setDark(v=>!v)} aria-label={dark?"Switch to light theme":"Switch to dark theme"}>{dark?<Sun size={15}/>:<Moon size={15}/>}</button><a className="registry-top-cta" href="https://github.com/sxr1hxk/uifetti" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a></div>
     </header>
     <main>
       <section className="registry-hero">
