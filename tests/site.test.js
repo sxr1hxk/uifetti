@@ -7,24 +7,40 @@ const { spawnSync } = require("node:child_process");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("all public pages exist and share the design system", () => {
+test("all public routes mount the shared React application", () => {
   for (const file of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html"]) {
     const html = read(file);
-    assert.match(html, /assets\/uifetti\.css/);
+    assert.match(html, /id="root"/);
+    assert.match(html, /src\/main\.jsx/);
     assert.match(html, /<title>/);
-    assert.match(html, /<main>/);
-    assert.match(html, /assets\/favicon\.svg/);
   }
 });
 
-test("component library contains twenty-four searchable starter patterns", () => {
-  const html = read("components.html");
-  assert.equal((html.match(/class="library-item"/g) || []).length, 24);
-  assert.match(html, /data-copy=/);
-  assert.match(html, /data-tab-demo=/);
-  assert.match(html, /data-switch-demo/);
-  assert.match(html, /data-category="layouts"/);
-  assert.match(html, /premium collection is not on sale yet/i);
+test("Uifetti uses React, Three.js, motion and the Nohemi typeface", () => {
+  const pkg = JSON.parse(read("package.json"));
+  for (const dependency of ["react", "react-dom", "three", "@react-three/fiber", "@react-three/drei", "framer-motion"]) {
+    assert.ok(pkg.dependencies[dependency], dependency + " dependency is required");
+  }
+  assert.match(read("src/App.jsx"), /<Canvas/);
+  assert.match(read("src/App.jsx"), /MeshDistortMaterial/);
+  assert.match(read("src/App.jsx"), /motion\./);
+  assert.match(read("src/styles.css"), /Nohemi/);
+  assert.match(read("src/styles.css"), /#07152d/);
+});
+
+test("library filters, search, clipboard and sponsor action are wired", () => {
+  const app = read("src/App.jsx");
+  assert.match(app, /setActive/);
+  assert.match(app, /setQuery/);
+  assert.match(app, /navigator\.clipboard/);
+  assert.match(app, /github\.com\/sponsors\/sxr1hxk/);
+  assert.match(app, /Support the project/);
+});
+
+test("public navigation no longer links to a personal GitHub profile", () => {
+  for (const file of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html"]) {
+    assert.doesNotMatch(read(file), /href="https:\/\/github\.com\/sxr1hxk"/);
+  }
 });
 
 test("crawler and AI discovery files are present", () => {
@@ -32,8 +48,6 @@ test("crawler and AI discovery files are present", () => {
   assert.match(read("sitemap.xml"), /<urlset/);
   assert.match(read("llms.txt"), /AI agent guidance/);
   assert.match(read("llms-full.txt"), /Security truth/);
-  assert.match(read("assets/site.js"), /uifetti-theme/);
-  assert.match(read("assets/site.js"), /Switch to dark mode/);
 });
 
 test("starter package and CLI are present", () => {
