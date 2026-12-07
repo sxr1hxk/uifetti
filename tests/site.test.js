@@ -24,8 +24,8 @@ test("Uifetti uses React, Three.js, motion and the current design system", () =>
   assert.match(read("src/App.jsx"), /<Canvas/);
   assert.match(read("src/App.jsx"), /MeshDistortMaterial/);
   assert.match(read("src/App.jsx"), /motion\./);
-  assert.match(read("src/styles.css"), /Inter/);
-  assert.match(read("src/styles.css"), /General Sans/);
+  assert.match(read("src/styles.css"), /DM Sans/);
+  assert.match(read("src/styles.css"), /Playfair Display/);
   assert.match(read("src/styles.css"), /#0033ff/i);
   assert.match(read("src/styles.css"), /data-theme="dark"/);
   assert.match(read("src/App.jsx"), /Switch to dark theme/);
@@ -85,4 +85,14 @@ test("component atelier exposes 100 patterns and React/Vue source", () => {
   const entries = [...catalog.matchAll(/"index": (\d+)/g)].map(match => Number(match[1]));
   assert.equal(entries.length, 100);
   assert.equal(Math.max(...entries), 100);
+});
+
+test("GitHub Pages uses relative asset URLs and catalog controls have state", () => {
+  assert.match(read("vite.config.js"), /base:\s*['"]\.\/['"]/);
+  const catalogPage = read("src/CatalogPage.jsx");
+  assert.match(catalogPage, /const \[dark,setDark\] = useState/);
+  assert.match(catalogPage, /setDark\(v=>!v\)/);
+  assert.match(catalogPage, /const \[progress,setProgress\] = useState/);
+  assert.match(catalogPage, /setProgress\(Number\(e\.target\.value\)\)/);
+  assert.match(catalogPage, /!filtered\.some\(item=>item\.id===selected\.id\)/);
 });
