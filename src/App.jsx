@@ -1,4 +1,5 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import CatalogPage from './CatalogPage.jsx';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, MeshDistortMaterial, OrbitControls, Sparkles } from '@react-three/drei';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
@@ -166,7 +167,7 @@ function Footer() {
 export default function App() {
  const path=window.location.pathname;
  useEffect(()=>{document.documentElement.classList.add('app-ready');},[]);
- if(path.endsWith('components.html')) return <ComponentsPage/>;
+ if(path.endsWith('components.html')) return <CatalogPage/>;
  if(path.endsWith('docs.html')) return <SimplePage type="docs"/>;
  if(path.endsWith('pricing.html')) return <SimplePage type="pricing"/>;
  if(path.endsWith('faq.html')) return <SimplePage type="faq"/>;
