@@ -1,64 +1,46 @@
 # Uifetti
+> Interfaces, considered.
 
-**A little inspiration. A lot of UI.**
+Uifetti is a navy-and-white component library for frontend makers. The project pairs a curated component showcase with a small, framework-light CSS starter and an experimental GitHub-based CLI scaffold.
 
-Uifetti is a curated playground for frontend creators. Discover hand-picked UI components, website inspiration, animations, typography, icons, background generators, tools, and templates to help you build better websites.
+**Website:** https://sxr1hxk.github.io/uifetti/  
+**Repository:** https://github.com/sxr1hxk/uifetti  
+**License:** MIT
 
-## What's inside
-
-- A responsive, editorial-style landing page with a playful premium visual identity
-- Search across resource names, descriptions, categories, and tags
-- Category filters for components, inspiration, animations, tools, typography, icons, backgrounds, and templates
-- Featured collections to help visitors explore
-- Save/favourite resources with browser local storage
-- Sort resources by featured, name, or newest
-- A resource submission form that prepares an email draft
-- Accessible labels, keyboard-dismissable modal, reduced-motion support, and SEO/social metadata
-- No build step or framework required
+## What's included
+- index.html — editorial landing page
+- components.html — searchable component collection with live previews and copyable markup
+- docs.html — quick start, AI-agent context, accessibility and security notes
+- pricing.html — free offering and clearly labelled planned premium tier
+- faq.html — product, licensing and security FAQs
+- assets/uifetti.css — shared responsive design system
+- assets/site.js — small shared interactions
+- packages/ui/ — portable CSS starter using the uf- class prefix
+- bin/uifetti.js — small CLI scaffold command
+- robots.txt, sitemap.xml, llms.txt, llms-full.txt — crawler and AI-readable discovery files
 
 ## Run locally
+Open index.html directly, or serve the repository root with any static file server:
 
-This is a static website. Open `index.html` in your browser, or run a local server:
-
-```bash
+```sh
 python3 -m http.server 8000
 ```
 
 Then visit http://localhost:8000.
 
-## Deploy with GitHub Pages
+## CLI scaffold
+The CLI is not published to the npm registry. It can be invoked from the GitHub repository:
 
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select the `main` branch and `/(root)` folder.
-4. Save. GitHub Pages will publish the site.
-
-## Customizing the directory
-
-The resource catalogue is the `resources` array near the bottom of `index.html`. Add an item with:
-
-```js
-{
-  id: "unique-id",
-  name: "Resource name",
-  category: "Components",
-  desc: "A short description.",
-  url: "https://example.com/",
-  tag: "React · Open source",
-  tone: "lime"
-}
+```sh
+npx github:sxr1hxk/uifetti init
 ```
 
-Available categories: `Components`, `Inspiration`, `Animations`, `Tools`, `Typography`, `Icons`, `Backgrounds`, and `Templates`.
+This copies the starter files into ./uifetti. Review the generated files before importing them into an application.
 
-Available preview tones: `lime`, `orchid`, `blue`, `gold`, and `violet`.
+## Status and scope
+This is an early public component-library release. The current collection contains eight starter patterns and illustrative copy-ready HTML snippets. Premium is planned but is not available for purchase. There is no payment processing, account system, analytics backend or admin dashboard.
 
-## Brand
+GitHub Pages is static hosting. A secure management dashboard must be implemented separately with server-side authentication and authorization; hiding a route or checking a password in browser JavaScript is not security.
 
-- **Name:** Uifetti
-- **Tagline:** A little inspiration. A lot of UI.
-- **Positioning:** The frontend resource playground
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+## Contributions
+Open a GitHub issue with a clear use case, desired behavior, accessibility considerations and any relevant references. Please do not submit copied proprietary assets or code without permission.
