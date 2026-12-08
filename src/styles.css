@@ -391,3 +391,8 @@ h1,h2,h3,.footer-manifesto,.registry-hero h1,.registry-library-head h2,.registry
 .docs-note{display:flex;align-items:flex-start;gap:13px;padding:18px 20px;border:1px solid #dcd4ea;border-radius:12px;background:#f4f0fa;color:#665b78}
 .docs-note svg{flex:none;margin-top:2px}.docs-note p{font-size:11px;line-height:1.8;margin:0}.docs-note b{color:#393044}
 @media(max-width:760px){.docs-page{padding-top:65px;padding-bottom:80px}.docs-hero{padding-bottom:65px}.docs-start,.docs-tokens,.docs-checklist{grid-template-columns:1fr;gap:22px}.docs-grid{grid-template-columns:1fr}.docs-grid article{min-height:0}.docs-steps{padding:65px 0}.docs-tokens{padding:45px 0}.docs-checklist{padding:65px 0}.docs-hero h1{font-size:clamp(52px,13vw,76px)}}
+
+.scene-fallback{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 55% 48%,#c7b3e933,transparent 58%)}
+.scene-fallback-orb{width:min(58vw,340px);aspect-ratio:1;border-radius:38% 62% 61% 39% / 40% 44% 56% 60%;background:radial-gradient(circle at 32% 28%,#f7efff 0,#d7c2f3 17%,#9b82ca 46%,#51417e 74%,#29213f 100%);box-shadow:inset -24px -30px 55px #21163866,inset 12px 10px 28px #ffffff9c,0 38px 80px #51417e35;transform:rotate(-22deg);animation:scene-fallback-float 7s ease-in-out infinite alternate}
+.scene-fallback-orb:after{content:'';position:absolute;inset:-13%;border:1px solid #7965b866;border-radius:50%;transform:rotateX(68deg) rotate(18deg)}
+@keyframes scene-fallback-float{to{transform:translateY(-12px) rotate(-10deg) scale(1.025)}}
