@@ -13,6 +13,7 @@ test("all public routes mount the shared React application", () => {
     assert.match(html, /id="root"/);
     assert.match(html, /src\/main\.jsx/);
     assert.match(html, /<title>/);
+    assert.ok(html.includes("/uifetti/" + file), file + " canonical URL must match its route");
   }
 });
 
