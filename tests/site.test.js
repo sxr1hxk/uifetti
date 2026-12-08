@@ -36,6 +36,8 @@ test("Uifetti uses React, Three.js, motion and the current design system", () =>
 
 test("library filters, search, clipboard and sponsor action are wired", () => {
   const app = read("src/App.jsx");
+  assert.match(read("src/main.jsx"), /RootErrorBoundary/);
+  assert.match(read("src/main.jsx"), /Reload Uifetti/);
   assert.match(app, /setActive/);
   assert.match(app, /setQuery/);
   assert.match(app, /navigator\.clipboard/);
