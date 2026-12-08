@@ -98,7 +98,7 @@ test("component atelier exposes 100 patterns and React/Vue source", () => {
 test("GitHub Pages uses relative asset URLs and catalog controls have state", () => {
   assert.match(read("vite.config.js"), /base:\s*['"]\.\/['"]/);
   const vite = read("vite.config.js");
-  for (const page of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html"]) assert.ok(vite.includes(page), page + " must be a build entry point");
+  for (const page of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html", "privacy.html", "terms.html", "refunds.html", "license.html"]) assert.ok(vite.includes(page), page + " must be a build entry point");
   const app = read("src/App.jsx");
   assert.match(app, /SceneBoundary/);
   assert.match(app, /webglAvailable/);
@@ -114,5 +114,9 @@ test("GitHub Pages uses relative asset URLs and catalog controls have state", ()
   const generator = read('src/catalog.js');
   assert.match(generator, /role=\\"switch\\"/);
   assert.match(generator, /role=\\"dialog\\"/);
+  assert.match(generator, /const commands =/);
+  assert.match(generator, /const steps =/);
+  assert.match(generator, /const annual =/);
+  assert.match(generator, /Move to next column/);
   assert.match(generator, /role=\\"tablist\\"/);
 });
