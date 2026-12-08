@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Code2, Copy, Layers3, Moon, Search, Sparkles, Sun, SlidersHorizontal, Smartphone, Tablet, Monitor, RefreshCw, ChevronDown, Star, Plus, X, Play, MoreHorizontal } from 'lucide-react';
 import { catalog, categories, componentSource } from './catalog.js';
 
@@ -110,6 +110,7 @@ function Demo({ item, accent, density, viewport }) {
 }
 
 export default function CatalogPage() {
+  const searchRef = useRef(null);
   const [framework, setFramework] = useState('react');
   const [dark, setDark] = useState(() => typeof window !== 'undefined' && window.localStorage.getItem('uifetti-theme') === 'dark');
   const [category, setCategory] = useState('All');
@@ -121,6 +122,7 @@ export default function CatalogPage() {
   const [density, setDensity] = useState('comfortable');
   const [viewport, setViewport] = useState('desktop');
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; window.localStorage.setItem('uifetti-theme', dark ? 'dark' : 'light'); }, [dark]);
+  useEffect(() => { const onShortcut = event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); searchRef.current?.focus(); } if (event.key === 'Escape' && document.activeElement === searchRef.current) setQuery(''); }; window.addEventListener('keydown', onShortcut); return () => window.removeEventListener('keydown', onShortcut); }, []);
   const filtered = useMemo(() => catalog.filter(item => (category === 'All' || item.category === category) && [item.name, item.description, item.category].some(v => v.toLowerCase().includes(query.toLowerCase()))), [category, query]);
   useEffect(() => { if (filtered.length && !filtered.some(item => item.id === selected.id)) { setSelected(filtered[0]); setShowCode(true); } }, [filtered, selected.id]);
   const source = componentSource(selected, framework);
@@ -145,7 +147,7 @@ export default function CatalogPage() {
       <section className="registry-library" id="library">
         <div className="registry-library-head"><div><div className="registry-kicker">THE COLLECTION <span>01 — 100</span></div><h2>Make it yours,<br/><em>down to the detail.</em></h2></div><p>Pick a pattern and experiment with its live states. Adjust the canvas, preview responsive layouts, and take the React or Vue starter source into your project.</p></div>
         <div className="registry-controls">
-          <div className="registry-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search 100 components…" aria-label="Search components"/><kbd>⌘ K</kbd></div>
+          <div className="registry-search"><Search size={17}/><input ref={searchRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search 100 components…" aria-label="Search components"/><kbd>⌘ K</kbd></div>
           <div className="framework-switch" aria-label="Choose framework"><button className={framework === 'react' ? 'selected' : ''} onClick={() => setFramework('react')}>React</button><button className={framework === 'vue' ? 'selected' : ''} onClick={() => setFramework('vue')}>Vue</button></div>
         </div>
         <div className="registry-categories">{categories.map(c => <button key={c} className={category === c ? 'active' : ''} onClick={() => setCategory(c)}>{c}<small>{c === 'All' ? catalog.length : catalog.filter(x => x.category === c).length}</small></button>)}</div>
