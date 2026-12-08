@@ -354,3 +354,5 @@ h1,h2,h3,.footer-manifesto,.registry-hero h1,.registry-library-head h2,.registry
 @keyframes demo-spin{to{transform:rotate(360deg)}}@keyframes demo-shimmer{to{background-position:-200% 0}}@keyframes demo-float{to{transform:translateY(-9px) scale(1.04)}}
 @media(max-width:700px){.studio-toolbar{padding:10px}.studio-toolbar-label small{display:none}.studio-inspector{gap:14px;padding:12px}.demo-frame.demo-mobile{width:82%}.demo-frame.demo-tablet{width:94%}.registry-preview-content{min-height:250px}.demo-kanban{gap:4px}.demo-kanban div{padding:6px}.demo-table{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.demo-button,.demo-spinner,.demo-skeleton-line,.demo-aurora i,.demo-product-orb,.demo-flip{animation:none!important;transition:none!important}}
+
+.stage-scene{position:absolute;inset:-48px;z-index:-1;opacity:.28;pointer-events:none;filter:saturate(.85)}.stage-scene .scene{position:absolute;inset:0}.stage-scene .scene-caption{display:none}@media(max-width:620px){.stage-scene{inset:-20px;opacity:.2}}
