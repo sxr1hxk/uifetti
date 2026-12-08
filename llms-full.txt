@@ -6,7 +6,8 @@ Uifetti is a React-based static multi-page website and a React + Vue component s
 - index.html: React landing page with an interactive Three.js hero
 - components.html: searchable React + Vue component atelier (100 patterns)
 - docs.html: getting started and implementation guidance
-- pricing.html: current commercial status; premium is planned, not on sale
+- pricing.html: proposed Free, Pro and Team plans; checkout is not live
+- privacy.html, terms.html, refunds.html, license.html: draft policy pages
 - faq.html: product and licensing answers
 - src/App.jsx: shared React page composition and landing page
 - src/CatalogPage.jsx: searchable dual-framework component catalog
@@ -31,11 +32,8 @@ Use semantic HTML; maintain keyboard access, visible focus, labels, responsive l
 - npm test
 - npm run build
 
-## Install scaffold
-The repository CLI is experimental and is not published to npm. GitHub package invocation: npx github:sxr1hxk/uifetti init. It copies the CSS starter into ./uifetti; inspect the result before importing.
-
 ## Commercial status
-The current repository starter code is MIT licensed. No checkout, payment processing, customer account system, protected premium content or subscription backend is implemented. Premium is a future direction, not currently for sale. A commercial product needs a clear license matrix, payment integration, server-side entitlements, secure asset delivery and customer support workflows.
+The current starter code is intended to be MIT licensed; check the exact license and third-party dependency notices. Free, Pro and Team plans on the website are proposed only. No checkout, payment processing, customer account system, protected premium content or subscription backend is implemented. The legal pages are drafts and require the operator identity, contact information and jurisdiction-specific review before commercial launch.
 
 ## Security truth
 Static hosting cannot securely protect admin routes or secrets. Do not implement a client-side password gate. A management portal requires server-side authentication, authorization, protected secret storage, audit logging and rate limits.
