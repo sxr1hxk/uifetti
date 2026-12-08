@@ -356,3 +356,5 @@ h1,h2,h3,.footer-manifesto,.registry-hero h1,.registry-library-head h2,.registry
 @media(prefers-reduced-motion:reduce){.demo-button,.demo-spinner,.demo-skeleton-line,.demo-aurora i,.demo-product-orb,.demo-flip{animation:none!important;transition:none!important}}
 
 .stage-scene{position:absolute;inset:-48px;z-index:-1;opacity:.28;pointer-events:none;filter:saturate(.85)}.stage-scene .scene{position:absolute;inset:0}.stage-scene .scene-caption{display:none}@media(max-width:620px){.stage-scene{inset:-20px;opacity:.2}}
+
+.inspector-reset{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:1px solid #e5e1e9;border-radius:8px;padding:7px 10px;background:#fffefa;color:#81798b;font-size:9px;cursor:pointer}.inspector-reset:hover{border-color:#7965b8;color:#5f4c91}:root[data-theme="dark"] .inspector-reset{background:#292533;border-color:#ffffff20;color:#d4cddd}
