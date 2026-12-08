@@ -358,3 +358,36 @@ h1,h2,h3,.footer-manifesto,.registry-hero h1,.registry-library-head h2,.registry
 .stage-scene{position:absolute;inset:-48px;z-index:-1;opacity:.28;pointer-events:none;filter:saturate(.85)}.stage-scene .scene{position:absolute;inset:0}.stage-scene .scene-caption{display:none}@media(max-width:620px){.stage-scene{inset:-20px;opacity:.2}}
 
 .inspector-reset{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:1px solid #e5e1e9;border-radius:8px;padding:7px 10px;background:#fffefa;color:#81798b;font-size:9px;cursor:pointer}.inspector-reset:hover{border-color:#7965b8;color:#5f4c91}:root[data-theme="dark"] .inspector-reset{background:#292533;border-color:#ffffff20;color:#d4cddd}
+
+
+.docs-page{padding-top:95px;padding-bottom:120px}
+.docs-hero{max-width:780px;padding:35px 0 95px}
+.docs-kicker{font-size:9px;letter-spacing:1.5px;color:#857c92;font-weight:700}
+.docs-hero h1{font:500 clamp(58px,8vw,94px)/.98 'Playfair Display',Georgia,serif;letter-spacing:-2.7px;margin:22px 0;color:#262132}
+.docs-hero h1 em,.docs-tokens h2 em{font-weight:500;color:#7965b8}
+.docs-hero>p{max-width:580px;font-size:16px;line-height:1.8;color:#777080;margin:25px 0 28px}
+.docs-start{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center;padding:48px 0;border-top:1px solid #2923361c;border-bottom:1px solid #2923361c}
+.docs-start h2,.docs-section-head h2,.docs-checklist h2{font:500 34px 'Playfair Display',Georgia,serif;color:#292437;margin:10px 0}
+.docs-start p,.docs-tokens p{font-size:13px;line-height:1.8;color:#817b89}
+.docs-command{position:relative;padding:18px 18px 20px;border:1px solid #29233620;border-radius:13px;background:#211d2b;color:#eee8f5;box-shadow:0 18px 40px #29233616}
+.docs-command>div{display:flex;align-items:center;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid #ffffff18;color:#aaa2b4;font-size:8px;letter-spacing:1px}
+.docs-command>div span{display:flex;gap:5px}.docs-command>div i{width:7px;height:7px;border-radius:50%;background:#82778e}
+.docs-command code{display:block;padding:22px 0 18px;font-size:10px;line-height:1.8;overflow-wrap:anywhere;color:#e8dff4}
+.docs-command button{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff30;border-radius:8px;padding:8px 10px;background:#ffffff0b;color:#eee8f5;font-size:8px;letter-spacing:.8px;cursor:pointer}
+.docs-steps{padding:95px 0}
+.docs-section-head{margin-bottom:28px}
+.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.docs-grid article{min-height:190px;padding:22px;border:1px solid #2923361b;border-radius:14px;background:#fffefa}
+.docs-grid article>span{font-size:9px;letter-spacing:1px;color:#7965b8}
+.docs-grid h3{font:500 20px 'Playfair Display',Georgia,serif;margin:18px 0 8px;color:#292437}
+.docs-grid p{font-size:11px;line-height:1.8;color:#817b89;margin:0}
+.docs-tokens{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center;padding:58px 0;border-block:1px solid #2923361c}
+.docs-tokens h2{font:500 42px/1.08 'Playfair Display',Georgia,serif;margin:12px 0;color:#292437}
+.docs-tokens pre{margin:0;padding:25px;border-radius:13px;background:#211d2b;color:#e8e2f1;overflow:auto;font-size:11px;line-height:1.8}
+.docs-checklist{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;padding:90px 0}
+.docs-checklist ul{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.docs-checklist li{display:flex;align-items:flex-start;gap:10px;color:#696273;font-size:12px;line-height:1.6}
+.docs-checklist li svg{flex:none;color:#6d9a7b;margin-top:2px}
+.docs-note{display:flex;align-items:flex-start;gap:13px;padding:18px 20px;border:1px solid #dcd4ea;border-radius:12px;background:#f4f0fa;color:#665b78}
+.docs-note svg{flex:none;margin-top:2px}.docs-note p{font-size:11px;line-height:1.8;margin:0}.docs-note b{color:#393044}
+@media(max-width:760px){.docs-page{padding-top:65px;padding-bottom:80px}.docs-hero{padding-bottom:65px}.docs-start,.docs-tokens,.docs-checklist{grid-template-columns:1fr;gap:22px}.docs-grid{grid-template-columns:1fr}.docs-grid article{min-height:0}.docs-steps{padding:65px 0}.docs-tokens{padding:45px 0}.docs-checklist{padding:65px 0}.docs-hero h1{font-size:clamp(52px,13vw,76px)}}
