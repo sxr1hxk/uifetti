@@ -55,6 +55,13 @@ test("public navigation no longer links to a personal GitHub profile", () => {
   }
 });
 
+test("brand assets referenced by React pages are shipped in the public build", () => {
+  assert.ok(fs.existsSync(path.join(root, "public/assets/brand-mark.svg")));
+  assert.ok(fs.existsSync(path.join(root, "public/assets/og-cover.svg")));
+  assert.match(read("src/App.jsx"), /\.\/assets\/brand-mark\.svg/);
+  assert.match(read("src/CatalogPage.jsx"), /\.\/assets\/brand-mark\.svg/);
+});
+
 test("crawler and AI discovery files are present", () => {
   assert.match(read("robots.txt"), /Sitemap:/);
   assert.match(read("sitemap.xml"), /<urlset/);
