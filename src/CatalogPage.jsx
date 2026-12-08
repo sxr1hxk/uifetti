@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Code2, Copy, Layers3, Moon, Search, Sparkles, Sun, SlidersHorizontal, Smartphone, Tablet, Monitor, RefreshCw, ChevronDown, Star, Plus, X, Play, MoreHorizontal } from 'lucide-react';
 import { catalog, categories, componentSource } from './catalog.js';
 
+const readThemePreference = () => { try { return window.localStorage.getItem('uifetti-theme') === 'dark'; } catch { return false; } };
+const writeThemePreference = value => { try { window.localStorage.setItem('uifetti-theme', value); } catch { /* Theme still works for this session. */ } };
+
 const accents = [
   { name: 'Iris', value: '#7965b8' },
   { name: 'Cobalt', value: '#315efb' },
@@ -130,7 +133,7 @@ function Demo({ item, accent, density, viewport }) {
 export default function CatalogPage() {
   const searchRef = useRef(null);
   const [framework, setFramework] = useState('react');
-  const [dark, setDark] = useState(() => typeof window !== 'undefined' && window.localStorage.getItem('uifetti-theme') === 'dark');
+  const [dark, setDark] = useState(() => typeof window !== 'undefined' && readThemePreference());
   const [category, setCategory] = useState('All');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(catalog[0]);
@@ -139,7 +142,7 @@ export default function CatalogPage() {
   const [accent, setAccent] = useState(accents[0].value);
   const [density, setDensity] = useState('comfortable');
   const [viewport, setViewport] = useState('desktop');
-  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; window.localStorage.setItem('uifetti-theme', dark ? 'dark' : 'light'); }, [dark]);
+  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; writeThemePreference(dark ? 'dark' : 'light'); }, [dark]);
   useEffect(() => { const onShortcut = event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); searchRef.current?.focus(); } if (event.key === 'Escape' && document.activeElement === searchRef.current) setQuery(''); }; window.addEventListener('keydown', onShortcut); return () => window.removeEventListener('keydown', onShortcut); }, []);
   const filtered = useMemo(() => catalog.filter(item => (category === 'All' || item.category === category) && [item.name, item.description, item.category].some(v => v.toLowerCase().includes(query.toLowerCase()))), [category, query]);
   useEffect(() => { if (filtered.length && !filtered.some(item => item.id === selected.id)) { setSelected(filtered[0]); setShowCode(true); } }, [filtered, selected.id]);
