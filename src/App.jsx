@@ -6,6 +6,8 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Code2, Copy, Heart, Layers3, Menu, MousePointer2, Package, Search, Sparkles as SparkleIcon, Sun, Moon, X, Zap } from 'lucide-react';
 
 const sponsorUrl = 'https://github.com/sponsors/sxr1hxk';
+const readThemePreference = () => { try { return window.localStorage.getItem('uifetti-theme') === 'dark'; } catch { return false; } };
+const writeThemePreference = value => { try { window.localStorage.setItem('uifetti-theme', value); } catch { /* Theme still works for this session. */ } };
 const categories = ['All', 'Buttons', 'Forms', 'Feedback', 'Navigation', 'Surfaces'];
 const library = [
   {name:'Magnetic button',cat:'Buttons',tag:'Interaction',desc:'A responsive action with a little pull.',code:'<button class="uf-button">Get started <span>↗</span></button>'},
@@ -87,10 +89,10 @@ function Scene() {
 
 function Header({page='home'}) {
   const [open,setOpen] = useState(false);
-  const [dark,setDark] = useState(()=>typeof window!=='undefined' && localStorage.getItem('uifetti-theme')==='dark');
+  const [dark,setDark] = useState(()=>typeof window!=='undefined' && readThemePreference());
   useEffect(()=>{
     document.documentElement.dataset.theme=dark?'dark':'light';
-    localStorage.setItem('uifetti-theme',dark?'dark':'light');
+    writeThemePreference(dark?'dark':'light');
   },[dark]);
   return <header className="topbar">
     <a className="brand" href="./"><img className="brand-mark-image" src="./assets/brand-mark.svg" alt="" /><span>uifetti<span className="brand-dot">.</span></span></a>
