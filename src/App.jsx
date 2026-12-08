@@ -53,15 +53,33 @@ function Orb() {
   </Float>;
 }
 
+class SceneBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error) { console.warn('Uifetti 3D preview unavailable; using the CSS fallback.', error); }
+  render() {
+    if (this.state.failed) return <div className="scene-fallback" aria-hidden="true"><div className="scene-fallback-orb"/></div>;
+    return this.props.children;
+  }
+}
+
 function Scene() {
+  const [webglAvailable, setWebglAvailable] = useState(false);
+  useEffect(() => {
+    try {
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('webgl2') || canvas.getContext('webgl');
+      setWebglAvailable(Boolean(context));
+    } catch { setWebglAvailable(false); }
+  }, []);
   return <div className="scene" aria-label="Animated abstract 3D Uifetti sculpture">
-    <Canvas camera={{position:[0,0,6.2], fov:42}} dpr={[1,1.7]}>
+    {webglAvailable ? <SceneBoundary><Canvas camera={{position:[0,0,6.2], fov:42}} dpr={[1,1.5]}>
       <ambientLight intensity={0.7} />
       <pointLight position={[4,4,5]} intensity={26} color="#ffffff" />
       <pointLight position={[-4,-2,1]} intensity={13} color="#cba6f7" />
       <Suspense fallback={null}><Orb /><Sparkles count={95} scale={7} size={1.5} speed={0.24} opacity={0.55} /></Suspense>
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.38} minPolarAngle={1.1} maxPolarAngle={2.05} />
-    </Canvas>
+    </Canvas></SceneBoundary> : <div className="scene-fallback" aria-hidden="true"><div className="scene-fallback-orb"/></div>}
     <span className="scene-caption scene-caption-top">FIG. 001 — FORM IN MOTION</span>
     <span className="scene-caption scene-caption-bottom">DRAG TO EXPLORE <MousePointer2 size={12}/></span>
   </div>;
