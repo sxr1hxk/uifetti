@@ -137,6 +137,31 @@ function InterfaceStage() {
   </div>;
 }
 
+const ecosystem = [
+  { name: 'shadcn/ui', type: 'Composable React components', detail: 'Copy the source into your app and make the design system yours.', url: 'https://ui.shadcn.com/', license: 'MIT' },
+  { name: 'Radix UI', type: 'Accessible primitives', detail: 'Solid keyboard, focus and accessibility foundations for complex controls.', url: 'https://www.radix-ui.com/primitives', license: 'MIT' },
+  { name: 'Magic UI', type: 'Motion + landing-page effects', detail: 'Expressive open-source effects for heroes, transitions and visual moments.', url: 'https://magicui.design/', license: 'MIT' },
+  { name: 'Motion Primitives', type: 'Interface motion', detail: 'Small, reusable motion patterns for product interfaces.', url: 'https://motion-primitives.com/', license: 'MIT' },
+];
+
+function EcosystemSection() {
+  return <section className="ecosystem-section">
+    <div className="shell">
+      <div className="ecosystem-heading">
+        <div><span className="section-kicker">THE OPEN-SOURCE TOOLKIT</span><h2>Better building blocks.<br/><em>One clear point of view.</em></h2></div>
+        <p>We study the best work across the frontend ecosystem, then curate and adapt patterns into a consistent Uifetti experience. Every reused source gets a licence check and attribution.</p>
+      </div>
+      <div className="ecosystem-grid">
+        {ecosystem.map((item, index) => <a className="ecosystem-card" href={item.url} target="_blank" rel="noreferrer" key={item.name}>
+          <div className="ecosystem-card-top"><span>0{index + 1} / SOURCE</span><span className="ecosystem-license">{item.license}</span></div>
+          <h3>{item.name}<ArrowUpRight size={17}/></h3><b>{item.type}</b><p>{item.detail}</p>
+        </a>)}
+      </div>
+      <p className="ecosystem-note">These are upstream resources, not claims that every upstream component is bundled in Uifetti. Component-level reuse is reviewed before inclusion.</p>
+    </div>
+  </section>;
+}
+
 function Home() {
   const [active,setActive] = useState('All');
   const [toast,setToast] = useState(false);
@@ -163,6 +188,7 @@ function Home() {
       </section>
 
       <section className="ticker" aria-label="Uifetti principles"><div className="ticker-track">{Array.from({length:2}).map((_,i)=><React.Fragment key={i}>{['LESS NOISE','BETTER DEFAULTS','GOOD MOTION','CLEAR STATES','MORE CHARACTER','BUILT TO SHIP'].map((x,j)=><span key={x+i}>{x}<i>✳</i></span>)}</React.Fragment>)}</div></section>
+      <EcosystemSection/>
 
       <section className="manifesto-line"><p>Design better. Build boldly. <em>Make it yours.</em></p></section>
 
