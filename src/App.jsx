@@ -98,6 +98,7 @@ function InterfaceStage() {
   const [active,setActive] = useState('Overview');
   const [motionOn,setMotionOn] = useState(true);
   return <div className="interface-stage">
+    <div className="stage-scene"><Scene/></div>
     <div className="stage-halo"/>
     <motion.div className="stage-window" initial={{opacity:0,y:28,rotateX:8,rotateY:-8}} animate={{opacity:1,y:0,rotateX:0,rotateY:0}} transition={{duration:1,ease:[.2,.8,.2,1],delay:.25}} whileHover={{rotateX:-2,rotateY:2,y:-5}}>
       <div className="stage-chrome"><div className="stage-lights"><i/><i/><i/></div><span>uifetti / studio workspace</span><span className="stage-secure">PRIVATE PREVIEW</span></div>
