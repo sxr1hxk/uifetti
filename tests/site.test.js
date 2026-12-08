@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 test("all public routes mount the shared React application", () => {
-  for (const file of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html"]) {
+  for (const file of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html", "privacy.html", "terms.html", "refunds.html", "license.html"]) {
     const html = read(file);
     assert.match(html, /id="root"/);
     assert.match(html, /src\/main\.jsx/);
@@ -43,10 +43,14 @@ test("library filters, search, clipboard and sponsor action are wired", () => {
   assert.match(app, /navigator\.clipboard/);
   assert.match(app, /github\.com\/sponsors\/sxr1hxk/);
   assert.match(app, /Support the project/);
+  assert.match(app, /function PricingPage/);
+  assert.match(app, /function LegalPage/);
+  assert.match(app, /Premium interaction and motion pack/);
+  assert.match(app, /No payment is being accepted/);
 });
 
 test("public navigation no longer links to a personal GitHub profile", () => {
-  for (const file of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html"]) {
+  for (const file of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html", "privacy.html", "terms.html", "refunds.html", "license.html"]) {
     assert.doesNotMatch(read(file), /href="https:\/\/github\.com\/sxr1hxk"/);
   }
 });
