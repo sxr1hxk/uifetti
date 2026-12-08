@@ -91,6 +91,11 @@ test("component atelier exposes 100 patterns and React/Vue source", () => {
 
 test("GitHub Pages uses relative asset URLs and catalog controls have state", () => {
   assert.match(read("vite.config.js"), /base:\s*['"]\.\/['"]/);
+  const vite = read("vite.config.js");
+  for (const page of ["index.html", "components.html", "docs.html", "pricing.html", "faq.html"]) assert.ok(vite.includes(page), page + " must be a build entry point");
+  const app = read("src/App.jsx");
+  assert.match(app, /SceneBoundary/);
+  assert.match(app, /webglAvailable/);
   const catalogPage = read("src/CatalogPage.jsx");
   assert.match(catalogPage, /const \[dark,\s*setDark\]\s*=\s*useState/);
   assert.match(catalogPage, /setDark\(v\s*=>\s*!v\)/);
