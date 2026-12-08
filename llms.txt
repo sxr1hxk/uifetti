@@ -1,32 +1,29 @@
 # Uifetti
-> Good interfaces start here. A React + Vue component atelier.
+> A React + Vue component atelier for building expressive frontend interfaces.
 
-## Project
-- Website: https://sxr1hxk.github.io/uifetti/
-- Repository: https://github.com/sxr1hxk/uifetti
-- License: MIT for the current repository starter code
-
-## Pages
-- Overview: /
-- Components: /components.html
+## Website
+- Main site: https://sxr1hxk.github.io/uifetti/
+- Component studio: /components.html
 - Documentation: /docs.html
-- Pricing: /pricing.html
-- FAQs: /faq.html
+- Pricing and proposed plans: /pricing.html
+- FAQ: /faq.html
+- Privacy: /privacy.html
+- Terms: /terms.html
+- Refund policy: /refunds.html
+- License: /license.html
 
-## Technology
-- React 18 and Vite for the website
-- React JSX and Vue 3 Composition API starter source in the component catalog
-- Three.js through React Three Fiber and Drei
-- Framer Motion, CSS motion and Lucide React
-- DM Sans and Playfair Display typography
-- 100 component patterns with search, category filters, interactive previews and copyable source
+## Product
+- 100 named component patterns with React JSX and Vue 3 starter source
+- Interactive browser previews with searchable categories
+- Preview controls for viewport, density, accent color and selected component
+- Light and dark themes
+- Starter snippets require review and are not all production-audited primitives
 
-## Conventions
-- Prefer semantic HTML, accessible names, keyboard focus and reduced-motion support.
-- CSS starter classes use the uf- prefix where applicable.
-- Snippets are starting points, not a claim that every pattern is a fully audited production primitive.
-- Review focus management, keyboard behavior, validation, responsive states and dependencies before shipping.
-- The 3D hero is decorative; core navigation and content remain usable without WebGL.
+## Commercial status
+The Free, Pro and Team plans shown on the pricing page are proposed. There is no live checkout, payment processing, subscription, customer account, premium entitlement or paid download system. Do not claim that a purchase can be made or that premium assets are access-controlled.
+
+## License and implementation
+The current starter code is intended to be MIT licensed. Check the exact license file and third-party dependency licenses. Review keyboard behavior, focus management, accessibility, validation, responsive states and dependencies before production use.
 
 ## AI agent guidance
-Read llms-full.txt for the project map and implementation notes. Never invent integrations, claim security certification, or expose secrets.
+Use only features actually implemented in the site. Never invent integrations, claim certification or imply that premium checkout is live.
