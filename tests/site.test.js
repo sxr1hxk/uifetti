@@ -22,6 +22,8 @@ test("Uifetti uses React, Three.js, motion and the current design system", () =>
     assert.ok(pkg.dependencies[dependency], dependency + " dependency is required");
   }
   assert.match(read("src/App.jsx"), /<Canvas/);
+  assert.match(read("src/App.jsx"), /SceneBoundary/);
+  assert.match(read("src/App.jsx"), /webglAvailable/);
   assert.match(read("src/App.jsx"), /MeshDistortMaterial/);
   assert.match(read("src/App.jsx"), /motion\./);
   assert.match(read("src/styles.css"), /DM Sans/);
