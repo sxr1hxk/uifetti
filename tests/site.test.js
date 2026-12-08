@@ -90,9 +90,16 @@ test("component atelier exposes 100 patterns and React/Vue source", () => {
 test("GitHub Pages uses relative asset URLs and catalog controls have state", () => {
   assert.match(read("vite.config.js"), /base:\s*['"]\.\/['"]/);
   const catalogPage = read("src/CatalogPage.jsx");
-  assert.match(catalogPage, /const \[dark,setDark\] = useState/);
-  assert.match(catalogPage, /setDark\(v=>!v\)/);
-  assert.match(catalogPage, /const \[progress,setProgress\] = useState/);
+  assert.match(catalogPage, /const \[dark,\s*setDark\]\s*=\s*useState/);
+  assert.match(catalogPage, /setDark\(v\s*=>\s*!v\)/);
+  assert.match(catalogPage, /const \[progress,\s*setProgress\]\s*=\s*useState/);
   assert.match(catalogPage, /setProgress\(Number\(e\.target\.value\)\)/);
-  assert.match(catalogPage, /!filtered\.some\(item=>item\.id===selected\.id\)/);
+  assert.match(catalogPage, /!filtered\.some\(item\s*=>\s*item\.id\s*===\s*selected\.id\)/);
+  assert.match(catalogPage, /studio-toolbar/);
+  assert.match(catalogPage, /event\.metaKey/);
+  assert.match(catalogPage, /item\.category === 'Motion & 3D'/);
+  const generator = read('src/catalog.js');
+  assert.match(generator, /role=\\"switch\\"/);
+  assert.match(generator, /role=\\"dialog\\"/);
+  assert.match(generator, /role=\\"tablist\\"/);
 });
